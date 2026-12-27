@@ -34,7 +34,7 @@ export default {async fetch(req,env){
  const ext=p.split('.').pop()
  if((pages.some(x=>p==='/'+x+'/index.html')||['/index.html','/theme.css','/theme.js','/ai-web-config.js','/muja-ai.js','/admin-blk/supabase-config.js','/muja-ai-chat.html','/muja-ai-config.html','/muja-translate.html','/muja-visitor-counter.html'].includes(p))){
   try{
-   const source=await fetch('https://raw.githubusercontent.com/mujamila007-alt/mujahiid/main'+p,{cf:{cacheEverything:true,cacheTtl:60}})
+   const source=await fetch('https://raw.githubusercontent.com/mujamila007-alt/mujahiid/main'+p+'?release=a7f1f76',{cf:{cacheEverything:true,cacheTtl:60}})
    if(source.ok){
     const text=await source.text()
     if(!/gsk_[a-z0-9]{20}|canva\.com\/brand\/join\?token=|sb_secret_|-----BEGIN .*PRIVATE KEY/i.test(text))
