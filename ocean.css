@@ -1,0 +1,125 @@
+body.ocean{--paper:#f2f5ff;--ink:#112344;--copy:#506382;--surface:white;--line:#dbe6fd;--accent:#224ccc;background:var(--paper)!important;color:var(--ink);font-family:"Plus Jakarta Sans",Arial,sans-serif;margin:0;padding:0;overflow-x:hidden}
+body.ocean[data-muja-theme=dark]{--paper:#101934;--ink:#f2f7ff;--copy:#c1d1ec;--surface:#19284b;--line:#334c7c;--accent:#85dcff}
+body.ocean:before,body.ocean:after{display:none}
+.sea{position:relative;isolation:isolate;background:radial-gradient(ellipse at 98% -15%,#28e3ec 0%,#2086bd 33%,transparent 68%),linear-gradient(125deg,#293db5,#1558ac 65%,#223fa8);color:white;padding-bottom:75px}
+.tides{position:absolute;inset:0;width:100%;height:calc(100% + 1px);z-index:-1;pointer-events:none}
+.sea-nav,.sea-content,.shore{width:min(1120px,88%);margin:auto}
+.sea-nav{display:flex;align-items:center;gap:32px;padding-top:26px;position:relative;z-index:10}
+.sea a{text-decoration:none;color:white!important}
+.wordmark{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:-.9px;margin-right:auto}
+.wordmark svg{background:white;color:#2446bc;border-radius:50%;width:38px;height:38px;padding:6px;stroke-width:2.8}
+.sea-links{display:flex;gap:28px}
+.sea-links a{font-size:14px;font-weight:600;padding:9px 0;border-bottom:2px solid transparent}
+.sea-links a:hover,.sea-links a[aria-current]{border-color:#87fffc}
+.ocean .sea .muja-top-actions{display:flex;gap:9px;margin:0}
+body.ocean .sea :is(.muja-theme-toggle,.muja-lang-toggle){color:white!important;border:1px solid #ffffff85!important;box-shadow:none!important;border-radius:30px!important;background:#08449730!important;height:40px;min-height:0}
+body.ocean .sea .muja-lang-toggle *{color:white!important}
+.sea-content{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:6px 0 12px}
+.student{width:min(100%,445px);aspect-ratio:1;object-fit:contain;justify-self:center;filter:drop-shadow(0 16px 20px #091e763d)}
+.intro{padding:10px 0}
+.ocean .intro h1{font-family:inherit;color:white;font-size:clamp(36px,4.45vw,66px);font-weight:800;letter-spacing:-.05em;line-height:1.1;margin:0;text-shadow:0 3px 14px #0b39952b}
+.ocean .intro p{color:#f0faff!important;font-size:clamp(14px,1.3vw,17px);margin:18px 0 26px;line-height:1.65;max-width:460px}
+.jump{display:flex;gap:clamp(20px,3vw,47px)}
+.jump a{display:grid;justify-items:center;gap:10px;font-size:14px;font-weight:600}
+.jump svg{width:52px;height:52px;border:1px solid #a8f7ff80;padding:13px;border-radius:50%;background:#337eda66;box-shadow:inset 0 1px 8px #a1f9ff33,0 6px 14px #0b34842b;transition:.2s}
+.jump a:hover svg{transform:translateY(-4px);background:#ffffff30}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 33% 15%,#75fff5,#28c9f8 30%,#3571ef 71%,#3541bb);box-shadow:inset -3px -4px 8px #1c34bb45,0 12px 20px #294fb52b;pointer-events:none}
+.one{width:65px;height:65px;bottom:1%;left:39%}
+.two{width:44px;height:44px;bottom:10%;left:66%}
+.three{width:20px;height:20px;bottom:6%;left:71%}
+.shore{position:relative;padding:30px 0 85px}
+.shore [id]{scroll-margin-top:18px}
+.ocean .section-heading{font:800 clamp(24px,2.3vw,33px)/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:-1px;margin:0 0 24px;color:var(--ink)}
+.ocean .muja-methods,.ocean .muja-main-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0;align-items:stretch}
+.ocean .muja-main-grid{grid-template-columns: .78fr 1.42fr;align-items:start}
+body.ocean .shore :is(.muja-method,.muja-vip,.muja-community,.muja-card){position:relative;background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 14px 34px #284a9810!important;border-radius:24px;padding:28px;min-width:0;overflow:hidden}
+.ocean .shore :is(.muja-method,.muja-vip,.muja-community,.muja-card):before,.ocean .muja-method:after,.ocean .muja-step,.ocean .muja-list,.ocean .muja-section-title{display:none!important}
+.ocean .shore .muja-method{display:grid;grid-template-columns:76px 1fr;gap:20px;align-content:start}
+.ocean .muja-method-top{display:block}
+.ocean .muja-method-top .muja-tag{display:none}
+.ocean .muja-method-top .muja-icon{width:76px;height:82px;display:grid;place-items:center;color:white;background:linear-gradient(150deg,#21ebea,#147ee6 58%,#3744cf);border:0;border-radius:19px;box-shadow:0 10px 18px #1a5cdb32}
+.ocean #member .muja-icon{background:linear-gradient(150deg,#56e4ff,#4965fb 63%,#653cce)}
+.ocean .muja-method-top .muja-icon svg{width:37px;height:37px}
+.ocean .muja-method-body{padding:0;margin:0}
+body.ocean .shore :is(h2,.muja-method-title,.muja-social-name,.muja-form-title){color:var(--ink)!important;-webkit-text-fill-color:currentColor;font-family:inherit;letter-spacing:-.035em}
+body.ocean .shore .muja-method-title{font-size:clamp(19px,1.75vw,26px);margin:0 0 7px;line-height:1.25}
+body.ocean .shore :is(p,.muja-method-desc,.muja-progress-list,.muja-footer,.admin-link a){color:var(--copy)!important;line-height:1.65;font-size:15px;margin:0;min-height:0}
+.ocean .muja-method .muja-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+body.ocean .shore :is(.muja-btn,.verify-btn,.submit-email,.submit-password),body.ocean #mujaAiFab{background:linear-gradient(115deg,#2444c6,#1679df 65%,#098ebc)!important;color:white!important;border:none!important;box-shadow:0 6px 14px #126ad622!important;border-radius:28px;font-family:inherit;font-size:14px;font-weight:700;min-height:46px}
+body.ocean .shore :is(.muja-btn-ghost,.muja-social){background:transparent!important;border:1px solid #72adee!important;color:var(--accent)!important;box-shadow:none!important}
+body.ocean .shore :is(.muja-vip,.muja-community){margin-top:24px}
+.ocean .muja-vip-grid{display:grid;grid-template-columns:1fr minmax(240px,32%);align-items:center;gap:24px}
+.ocean .muja-vip h2,.ocean .muja-community h2{font-size:23px;margin:0 0 7px}
+.ocean .muja-social-grid{margin-top:18px}
+.ocean .muja-footer{padding-top:28px;text-align:center}
+.ocean .muja-card-inner{padding:0}
+.ocean .check-guide{padding-top:22px;border-top:1px solid var(--line);margin-top:20px}
+.ocean .shore .check-guide p{margin-top:8px}
+.ocean .muja-main-grid .muja-tag,.ocean .muja-main-grid .muja-icon-box{color:var(--accent);border-color:var(--line)}
+.ocean .muja-main-grid .quota-info{background:linear-gradient(120deg,#2042bd,#138bbe)!important;border:0}
+body.ocean .muja-main-grid .quota-info *{color:white!important}
+.ocean .shore .muja-video{margin-top:18px}
+.ocean .muja-main-grid .muja-step-info{color:var(--accent)}
+@media(max-width:880px){
+.sea-nav,.sea-content,.shore{width:92%}
+.sea-nav{gap:18px}.sea-links{gap:16px}
+.ocean .shore :is(.muja-method,.muja-card,.muja-vip,.muja-community){padding:18px}
+.ocean .shore .muja-method{grid-template-columns:55px 1fr;gap:14px}
+.ocean .muja-method-top .muja-icon{width:55px;height:60px;border-radius:13px}
+.ocean .muja-method .muja-actions{grid-template-columns:1fr}
+.ocean .muja-methods,.ocean .muja-main-grid{gap:14px}
+}
+@media(max-width:680px){
+.sea{padding-bottom:69px}
+.sea-nav{padding-top:15px;flex-wrap:wrap;gap:12px}
+.wordmark{font-size:19px;gap:7px}.wordmark svg{width:32px;height:32px}
+.sea-links{order:3;justify-content:center;width:100%;gap:30px}
+.sea-links a{font-size:13px;padding:4px 0}
+.sea-content{grid-template-columns:1fr;gap:0;text-align:center;padding:0}
+.student{width:min(63vw,245px)}
+.intro{padding:0}
+.ocean .intro h1{font-size:clamp(30px,8.2vw,40px)}
+.ocean .intro p{margin:10px auto 16px;max-width:350px;font-size:14px}
+.jump{justify-content:center;gap:30px}
+.jump a{font-size:12px;gap:6px}
+.jump svg{width:40px;height:40px;padding:9px}
+.one{height:32px;width:32px;left:32%;bottom:3%}
+.two{height:23px;width:23px;left:72%;bottom:8%}.three{left:80%;width:12px;height:12px}
+.shore{padding-top:16px}
+.ocean .section-heading{margin-bottom:14px}
+.ocean .muja-methods,.ocean .muja-main-grid,.ocean .muja-vip-grid{grid-template-columns:minmax(0,1fr)}
+.ocean .muja-method .muja-actions{grid-template-columns:1fr 1fr;gap:8px}
+body.ocean .shore .muja-btn{padding:10px 6px;font-size:12px}
+body.ocean .shore :is(p,.muja-method-desc){font-size:14px}
+body.ocean .shore :is(.muja-vip,.muja-community){margin-top:14px}
+.ocean .check-guide{display:none}
+.ocean aside .muja-card-head{display:none}
+.ocean .muja-main-grid .quota-info{margin:0}
+}
+body.ocean .sea :is(h1,a,.jump span,.jump svg,.jump svg *,.muja-theme-toggle *),body.ocean .shore .muja-icon *,body.ocean .shore .muja-btn:not(.muja-btn-ghost) *,body.ocean #mujaAiFab *,body.ocean .shore .verify-btn *,body.ocean .shore .quota-info *{color:#fff!important}
+body.ocean .sea .wordmark svg,body.ocean .sea .wordmark svg *{color:#2346b7!important}
+body.ocean .shore .muja-btn-ghost *{color:var(--accent)!important}
+body.ocean .shore :is(.muja-methods,.muja-main-grid){padding:0}
+.ocean .shore .muja-method{min-height:auto}
+.ocean .shore .muja-main-grid .quota-info{justify-content:space-between;gap:12px}
+.ocean .shore .muja-main-grid .quota-text{white-space:nowrap}
+.ocean .shore .muja-main-grid .quota-number{margin-left:auto}
+#loading-access{display:flex;gap:12px;align-items:center;color:var(--copy)!important;padding:14px}
+#loading-access[hidden]{display:none}
+#loading-access:before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid #abdffe;border-top-color:#215ad1;animation:spinOcean 1s linear infinite}
+@keyframes spinOcean{to{transform:rotate(360deg)}}
+@media(max-width:680px){
+.sea{padding-bottom:100px}.orb.two{bottom:7%}
+body.ocean #mujaAiFab{min-height:42px;font-size:12px}
+.ocean .shore .muja-method{align-items:center}
+}
+.sea-links a,.ocean .intro p,.jump a{text-shadow:0 1px 5px #07378788}
+@media(max-width:680px){
+.ocean .intro p{max-width:85%}
+.ocean .tides path:nth-of-type(3),.ocean .tides path:nth-of-type(4),.ocean .tides path:nth-of-type(5),.ocean .tides path:nth-of-type(6){transform:translateY(58px)}
+body.ocean #mujaAiFab{min-width:46px;width:46px;height:46px;padding:0;justify-content:center}
+body.ocean #mujaAiFab span{display:none}
+}
+.ocean #normalQuotaInfo :is(.quota-text,.quota-number){margin:0;white-space:nowrap;font-size:13px}
+.ocean .shore #verificationTitle{font-size:clamp(18px,1.7vw,24px);margin:12px 0}
+.ocean .shore #verificationDescription{margin-bottom:16px}
