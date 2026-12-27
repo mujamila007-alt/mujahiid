@@ -90,16 +90,16 @@ async function deleteObject({ supabaseUrl, secretKey, bucket, path }) {
   await readSupabaseResponse(response);
 }
 
-export default async function handler(req, res) {
+export default async function handler(req, res, env = process.env) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return json(res, 405, { error: "METHOD_NOT_ALLOWED" });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL || DEFAULT_SUPABASE_URL;
-  const supabaseSecretKey = process.env.SUPABASE_SECRET_KEY;
-  const bucket = process.env.SUPABASE_BUCKET || DEFAULT_BUCKET;
-  const allowedEmails = String(process.env.ADMIN_EMAILS || "")
+  const supabaseUrl = env.SUPABASE_URL || DEFAULT_SUPABASE_URL;
+  const supabaseSecretKey = env.SUPABASE_SECRET_KEY;
+  const bucket = env.SUPABASE_BUCKET || DEFAULT_BUCKET;
+  const allowedEmails = String(env.ADMIN_EMAILS || "")
     .split(",")
     .map((value) => value.trim().toLowerCase())
     .filter(Boolean);

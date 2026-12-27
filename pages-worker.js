@@ -7,7 +7,7 @@ async function backend(req,env,path){
  if(path==='/api/supabase-storage'){
   if(!env.ADMIN_EMAILS?.split(',').some(x=>x.trim())||!env.SUPABASE_SECRET_KEY)return json(503,'Konfigurasi BLK belum lengkap')
   let response,status=200
-  await storage({method:req.method,headers:{authorization:req.headers.get('authorization')},body:await req.text()},{status(n){status=n;return this},json(v){response=Response.json(v,{status})}})
+  await storage({method:req.method,headers:{authorization:req.headers.get('authorization')},body:await req.text()},{status(n){status=n;return this},json(v){response=Response.json(v,{status})}},env)
   return response
  }
  if(!req.headers.get('content-type')?.includes('application/json'))return json(415,'JSON')
