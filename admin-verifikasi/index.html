@@ -806,7 +806,7 @@ svg[viewBox] {
         <div class="stat-badge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg> Total Pengunjung <span class="stat-number" id="totalVisitorCount">0</span></div>
         <div class="stat-badge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5M8 19v-8M12 19V8M16 19v-5M20 19V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Tersisa <span class="stat-number" id="remainingCount">100</span></div>
         <button id="testConnectionBtn" class="btn-action btn-test"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8v4a5 5 0 0 0 10 0V8M9 2v6M15 2v6M12 17v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Test Koneksi</button>
-        <button id="refreshBtn" class="btn-action"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.1 6.6M3 12A9 9 0 0 1 18.1 5.4M21 4v6h-6M3 20v-6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Refresh</button>
+        <button id="refreshBtn" class="btn-action"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.1 6.6M3 12A9 9 0 0 1 18.1 5.4M21 4v6h-6M3 20v-6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Perbarui</button>
         <button id="logoutBtn" class="btn-action btn-danger"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M21 3v18h-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Keluar</button>
       </div>
     </header>
@@ -1143,6 +1143,159 @@ svg[viewBox] {
 
     <div class="footer-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M5.8 5.8l12.4 12.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Admin Panel • Sistem 3x Kesempatan • Search aktif di setiap tabel</div>
   </main>
+<style>
+html{scroll-behavior:auto}
+body{--border:#2b3548;--muted:#a5b1c7;background:#0c111c;color:#f2f5fd;font-size:14px}
+body::before,body::after,.admin-aurora,.footer-note,.control-panel:before,.header-glass:before,.logo-area,.app-root [hidden]{display:none!important}
+body .app-root{width:auto;max-width:1480px;margin:0 auto;padding:0 4vw 60px calc(234px + 4vw);overflow:visible}
+#rail{position:fixed;inset:0 auto 0 0;z-index:60;width:234px;padding:30px 16px;background:#101725;border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:auto}
+.brand-admin{display:flex;gap:11px;align-items:center;padding:0 10px 24px;font-weight:800;font-size:19px;letter-spacing:-.5px}
+.brand-admin small{display:block;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0}
+.brand-admin b{display:grid;place-items:center;width:39px;height:39px;background:linear-gradient(140deg,#9578ff,#5648de);border-radius:12px;color:white}
+#rail .group{font-size:10px;color:#8999b5;letter-spacing:1.7px;font-weight:700;margin:24px 13px 10px}
+#rail a,#logoutBtn{display:flex;align-items:center;gap:12px;padding:13px 14px;font-size:14px;color:#bcc6da;font-weight:550;text-decoration:none;border-radius:10px;margin:2px 0}
+#rail a:hover{background:#1b2639}
+#rail a[aria-current]{background:#29284c;color:#d2caff;box-shadow:inset 3px 0 #a38cff}
+#rail svg,#menuToggle svg,.brand-admin svg{width:19px;height:19px;flex:none}
+#rail #logoutBtn{margin-top:auto;background:none;color:#f8a4ad;justify-content:flex-start;border:none;box-shadow:none}
+body .header-glass{position:static;display:flex;flex-wrap:nowrap;align-items:center;background:none;border:none;box-shadow:none;backdrop-filter:none;margin:0;padding:32px 0 26px;gap:12px}
+#heading{flex:1}
+#heading small{font-size:12px;color:var(--muted)}
+#heading h1{font-size:clamp(23px,2.4vw,32px);letter-spacing:-.9px;margin:5px 0 0;line-height:1.2;color:#f6f8ff}
+body .control-panel,.metric{background:#141c2b;box-shadow:none;backdrop-filter:none;border:1px solid var(--border);border-radius:16px;margin:0 0 20px;padding:24px;min-width:0}
+body .control-panel{overflow:visible}
+body .panel-title{font-size:17px;font-weight:680;letter-spacing:-.25px;color:#f2f5ff}
+body .panel-title svg{color:#ab9bff}
+body .control-panel p,body .control-panel small{color:var(--muted);line-height:1.6}
+body .stats-compact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 22px;width:100%}
+.metric{margin:0;padding:20px;position:relative}
+.metric>svg{max-width:none!important;max-height:none!important;padding:8px;width:36px!important;height:36px!important;position:absolute;right:16px;top:18px;color:#b5a6ff;background:#302c50;border-radius:11px}
+.metric:nth-child(2)>svg{color:#84c4ff;background:#203753}
+.metric:last-child>svg{color:#53dfc1;background:#163e3c}
+.metric>div{color:#bbc5d9;font-size:13px;font-weight:550}
+.metric strong{display:block;font-size:30px;margin-top:12px;letter-spacing:-1px}
+.metric strong span{font:inherit;color:inherit}
+.metric strong small{font-size:15px;color:#9aaac4;font-weight:500;letter-spacing:0}
+body .app-root .btn-action,#menuToggle{border-radius:10px;box-shadow:none;font-size:13px;font-weight:650;min-height:40px;padding:10px 15px}
+body .btn-action.btn-success{background:#6954db;color:white;border:1px solid #917efc}
+body .btn-action.btn-danger{background:#401f30;color:#ffb5bf}
+body .app-root input:not([type=checkbox]):not([type=radio]),body .app-root textarea,body .app-root select{border:1px solid #354159;border-radius:10px;background:#0e1522;color:white;font-size:14px;min-width:0;max-width:100%;padding:12px 14px}
+body .app-root input:focus{outline:2px solid #9984ff}
+body .app-root .search-input{padding:8px 2px!important;background:transparent!important;border:none!important;box-shadow:none!important;flex:1}
+body .search-container{border-radius:10px;background:#0e1522}
+body .control-panel{animation:none!important}
+body .panel-title{text-transform:none}
+body .input-group label{font-size:13px;font-weight:600;color:#d9e1f0}
+body .input-group{min-width:0}
+body .verification-editor{background:#101726;padding:18px;border-radius:12px}
+#special-admin{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px!important}
+#special-admin .input-group{margin:0}
+#special-admin .input-group:first-child,#special-admin .input-group:nth-child(4),#special-admin output{grid-column:1/-1}
+#special-admin input{width:100%}
+#special-admin output{color:#d8cfff}
+body .table-wrapper{background:#101725;border-radius:10px;border-color:var(--border);max-height:58vh}
+body .user-table{min-width:660px;font-size:13px}
+body .user-table th{background:#202a3c;color:#becbe1;font-weight:650;font-size:11px;padding:15px}
+body .user-table td{padding:14px}
+body .panel-header{gap:14px;flex-wrap:wrap}
+body .search-container{min-width:0;width:260px;max-width:100%}
+#diagnostic .debug-console{position:static;display:block;margin-top:20px;max-height:50vh;overflow:auto;overflow-wrap:anywhere}
+#menuToggle,#shade{display:none}
+@media(max-width:960px){
+body .app-root{padding:0 18px 45px}
+#rail{display:none}
+body.menu-open #rail{display:flex}
+body.menu-open #shade{display:block;position:fixed;inset:0;background:#040816b8;z-index:55;border:0}
+#menuToggle{display:flex;align-items:center;gap:6px;color:#eceaff;background:#20293b;border:1px solid #384360;cursor:pointer}
+body .header-glass{padding:20px 0;flex-wrap:wrap}
+#heading{order:3;flex:0 0 100%;margin-top:7px}
+body .control-panel{padding:16px}
+}
+@media(max-width:620px){
+body .stats-compact{gap:6px;margin-bottom:14px}
+.metric{padding:12px 8px;border-radius:12px}
+.metric>svg{position:static;width:28px!important;height:28px!important;padding:5px;margin-bottom:6px}
+.metric>div{font-size:11px}
+.metric strong{font-size:21px;margin-top:4px}
+.metric strong small{font-size:11px}
+#special-admin{grid-template-columns:minmax(0,1fr)}
+body .search-container{width:100%}
+body .app-root{padding-inline:12px}
+body .input-row{display:grid;grid-template-columns:minmax(0,1fr)}
+body .verification-editor{padding:10px}
+body .app-root .control-panel input{font-size:16px}
+}
+</style>
+<script>
+(()=>{
+ const q=s=>document.querySelector(s)
+ const [special,config,quota,users,devices,blocked,emails]=document.querySelectorAll('main>section')
+ const icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+d+'"/></svg>'
+ const rail=document.createElement('nav')
+ rail.id='rail'
+ rail.setAttribute('aria-label','Menu admin')
+ rail.innerHTML='<div class="brand-admin"><b>'+icon('M4 19V5l8 9 8-9v14')+'</b><div>Mujahiid<small>Admin Verifikasi</small></div></div>'
+ document.body.prepend(rail)
+ rail.insertAdjacentHTML('afterend','<button id="shade" aria-label="Tutup menu"></button>')
+ const header=q('header'),stats=q('.stats-compact')
+ header.after(stats)
+ header.innerHTML='<button id="menuToggle" aria-expanded="false" aria-controls="rail">'+icon('M3 6h18M3 12h18M3 18h18')+'Menu</button><div id="heading"><small>Admin Verifikasi</small><h1></h1></div>'
+ header.append(q('#refreshBtn'))
+ const diagnostic=document.createElement('section')
+ diagnostic.id='diagnostic'
+ diagnostic.className='control-panel'
+ diagnostic.innerHTML='<h2 class="panel-title">Koneksi dan log sistem</h2>'
+ q('main').append(diagnostic)
+ diagnostic.append(q('#testConnectionBtn'),q('#debugConsole'))
+ const values=['totalJoinCount','totalVisitorCount','remainingCount']
+ stats.querySelectorAll('.stat-badge').forEach((card,i)=>{
+   const value=q('#'+values[i]),max=q('#maxUserLimit'),symbol=card.querySelector('svg')
+   card.className='metric'
+   card.replaceChildren(symbol)
+   const label=document.createElement('div'),number=document.createElement('strong')
+   label.textContent=['Total anggota','Pengunjung','Sisa kuota'][i]
+   number.append(value)
+   if(!i){const limit=document.createElement('small');limit.append(' / ',max);number.append(limit)}
+   card.append(label,number)
+ })
+ users.querySelector('.panel-title').lastChild.textContent=' Daftar anggota'
+ const items=[
+ ['ringkasan','Ringkasan','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',[stats,users],'UTAMA'],
+ ['perangkat','Perangkat','M3 4h18v13H3zM8 21h8M12 17v4',[devices]],
+ ['blokir','Daftar blokir','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M6 6l12 12',[blocked,emails]],
+ ['verifikasi','Verifikasi','M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6',[config],'PENGATURAN'],
+ ['special-settings','Akses Spesial','M13 9a5 5 0 1 1 2 4L6 22H2v-4l11-9zM17 7h.1',[special]],
+ ['kuota','Kuota anggota','M3 18a10 10 0 1 1 18 0M12 15l5-7M11 15h2',[stats,quota]],
+ ['sistem','Sistem','M3 5h18v14H3zM7 10l3 2-3 2M13 15h4',[diagnostic]]
+ ]
+ for(const [id,name,d,,group] of items){
+   if(group)rail.insertAdjacentHTML('beforeend','<div class="group">'+group+'</div>')
+   rail.insertAdjacentHTML('beforeend','<a href="#'+id+'">'+icon(d)+name+'</a>')
+ }
+ rail.append(q('#logoutBtn'))
+ const toggle=q('#menuToggle')
+ function menu(open){
+   document.body.classList.toggle('menu-open',open)
+   toggle.setAttribute('aria-expanded',String(open))
+   if(open)rail.querySelector('[aria-current]').focus()
+ }
+ function show(){
+   const [id,title,,visible]=items.find(x=>x[0]===location.hash.slice(1))||items[0]
+   for(const panel of items.flatMap(x=>x[3]))panel.hidden=!visible.includes(panel)
+   for(const link of rail.querySelectorAll('a'))link.hash==='#'+id?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current')
+   q('#heading h1').textContent=title
+   menu(false)
+   window.scrollTo({top:0,behavior:'instant'})
+ }
+ toggle.onclick=()=>menu(true)
+ q('#shade').onclick=()=>menu(false)
+ rail.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){menu(false);toggle.focus()}})
+ window.addEventListener('hashchange',show)
+ show()
+})()
+</script>
+
 
   <script>
 
@@ -2172,7 +2325,7 @@ svg[viewBox] {
     });
     
     // =============== AUTO REFRESH ===============
-    setInterval(refreshAll, 30000);
+    setInterval(() => { if(location.hash !== "#verifikasi") refreshAll(); }, 30000);
     
     // =============== INITIAL LOAD ===============
     debugLog(' Admin Panel dimulai', 'info');
