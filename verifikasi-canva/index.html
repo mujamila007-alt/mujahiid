@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="id" translate="no" class="notranslate">
 <head>
+<link rel="preconnect" href="https://firestore.googleapis.com">
   <meta name="google" content="notranslate">
   <meta name="googlebot" content="notranslate">
   <meta http-equiv="Content-Language" content="id">
@@ -15,8 +16,8 @@
     <script>try{if(!localStorage.getItem("muja_theme_mode"))localStorage.setItem("muja_theme_mode","light")}catch{}</script><script src="/theme.js?v=20260808"></script>
     <link rel="icon" type="image/png" href="logo-mujahiid.png">
 <title>Verifikasi Canva Pro - Mujahiid</title>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com?v=20260808">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap&v=20260808" rel="stylesheet">
@@ -1685,7 +1686,7 @@
   }
   </style>
 <link rel="stylesheet" href="/ocean.css?v=3">
-</head>
+<style>#loading-access.access-error{flex-wrap:wrap}#loading-access.access-error:before{display:none}</style></head>
 
 <body class="ocean">
 <main id="top">
@@ -1823,7 +1824,7 @@ Verifikasi Video YouTube
 </h2><p id="verificationDescription">
 Buka video, lalu lakukan like dan komentar sebagai bukti verifikasi.
 </p><div class="muja-video" id="videoThumb">
-<img src="https://img.youtube.com/vi/nleNUMqCwhc/maxresdefault.jpg" alt="Thumbnail" id="videoThumbImg">
+<img loading="lazy" src="https://img.youtube.com/vi/nleNUMqCwhc/maxresdefault.jpg" alt="Thumbnail" id="videoThumbImg">
 <div class="muja-play" id="verificationMediaIcon">
   <span>
     <svg viewBox="0 0 24 24" fill="none">
@@ -1971,8 +1972,7 @@ Canva Unlock • Verifikasi Email dan Password
     messagingSenderId: "424693923668",
     appId: "1:424693923668:web:ab4cc45f700a36699c12c1"
   };
-  firebase.initializeApp(firebaseConfig);
-  const db=firebase.firestore();
+  let db;
   const COLLECTION_USERS="canva_peserta_email",COLLECTION_BLOCKED="email_blocked",ACTIVATIONS_COLLECTION="user_activations",DEVICE_COLLECTION="device_fingerprints",DEVICE_BLOCKED_COLLECTION="device_blocked";
   const BLOKIR_HARI=5,DEVICE_BLOCK_DAYS=30;
   let MAX_USERS=100,REQUIRED_PASSWORD="GBG",CANVA_LINK="https://www.canva.com/",VERIFICATION_LINK="https://youtube.com/shorts/nleNUMqCwhc",PASSWORD_LINK="https://youtube.com/shorts/xvO7-WyBJ-k?si=BmnKiS0u7Ef1_dXr",VERIFICATION_METHOD="youtube_like_comment",VERIFICATION_IMAGE="",WA_GROUP="https://chat.whatsapp.com/JsDrkBB1g1iIelyQU1PVcz",TG_GROUP="https://t.me/yourgroup",TUTORIAL_LINK="https://youtube.com/shorts/xvO7-WyBJ-k?si=BmnKiS0u7Ef1_dXr";
@@ -2101,11 +2101,77 @@ Canva Unlock • Verifikasi Email dan Password
     const mediaIcon=document.getElementById('verificationMediaIcon');
     if(mediaIcon) mediaIcon.style.display=VERIFICATION_METHOD==='youtube_like_comment' ? '' : 'none';
   }
-  async function fetchAllConfig() {
+  // Read only the count, settings and this device's block records.
+  async function firestoreRead(route,query,signal) {
+    const base='https://firestore.googleapis.com/v1/projects/'+firebaseConfig.projectId+'/databases/(default)/documents';
+    const response=await fetch(base+route+'?key='+encodeURIComponent(firebaseConfig.apiKey),{
+      signal,cache:'no-store',...(query?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(query)}:{})
+    });
+    if(!response.ok)throw new Error('Firestore HTTP '+response.status);
+    return response.json();
+  }
+  function fields(data) {
+    return Object.fromEntries(Object.entries(data).map(([k,v])=>[k,v.integerValue!==undefined?Number(v.integerValue):v.stringValue??v.doubleValue??v.booleanValue??null]));
+  }
+  async function readSettings(signal){
+    try {
+      const doc=await firestoreRead('/admin_config/settings',null,signal);
+      return fields(doc.fields);
+    } catch(error){
+      if(signal.aborted)throw error;
+      const snap=await db.collection('admin_config').doc('settings').get({source:'server'});
+      if(!snap.exists)throw error;
+      return snap.data();
+    }
+  }
+  async function readCount(signal){
     try{
-      const docSnap=await db.collection("admin_config").doc("settings").get();
-      if(docSnap.exists) {
-        const d=docSnap.data();
+      const result=await firestoreRead(':runAggregationQuery',{structuredAggregationQuery:{
+        structuredQuery:{from:[{collectionId:ACTIVATIONS_COLLECTION}]},
+        aggregations:[{alias:'total',count:{}}]
+      }},signal);
+      const count=Number(result.find(r=>r.result)?.result.aggregateFields.total.integerValue);
+      if(!Number.isSafeInteger(count)||count<0)throw new Error('Invalid count');
+      return count;
+    }catch(error){
+      if(signal.aborted)throw error;
+      return (await db.collection(ACTIVATIONS_COLLECTION).get({source:'server'})).size;
+    }
+  }
+  async function readBlock(signal){
+    let records;
+    try {
+      const result=await firestoreRead(':runQuery',{structuredQuery:{
+        from:[{collectionId:DEVICE_BLOCKED_COLLECTION}],
+        where:{fieldFilter:{field:{fieldPath:'fingerprint'},op:'EQUAL',value:{stringValue:deviceFingerprint}}},
+        select:{fields:[{fieldPath:'expiredAt'},{fieldPath:'reason'}]}
+      }},signal);
+      records=result.filter(r=>r.document).map(r=>fields(r.document.fields));
+    }catch(error){
+      if(signal.aborted)throw error;
+      const snap=await db.collection(DEVICE_BLOCKED_COLLECTION).where('fingerprint','==',deviceFingerprint).get({source:'server'});
+      records=snap.docs.map(doc=>doc.data());
+    }
+    const now=Date.now(),record=records.find(d=>d.expiredAt>now);
+    return record?{blocked:true,remainingDays:Math.ceil((record.expiredAt-now)/86400000),reason:record.reason}:{blocked:false};
+  }
+  async function readAccess(){
+    const controller=new AbortController(),signal=controller.signal;
+    let timer;
+    try{
+      const [settings,count,device]=await Promise.race([
+        Promise.all([readSettings(signal),readCount(signal),readBlock(signal)]),
+        new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Access timeout')),8000)})
+      ]);
+      const limit=Number(settings.maxUsers??MAX_USERS);
+      const used=Math.max(count,Number(settings.simulatedQuota||0));
+      if(!Number.isFinite(used)||!Number.isFinite(limit)||limit<0)throw new Error('Invalid quota');
+      const remaining=Math.max(0,limit-used);
+      quotaDisplay.textContent=remaining+' / '+limit;
+      return {settings,device,quota:{isFull:used>=limit,used,remaining}};
+    }finally{clearTimeout(timer);controller.abort()}
+  }
+  function applySettings(d){
         if(d.inviteLink)CANVA_LINK=d.inviteLink;
         if(d.verificationMethod)VERIFICATION_METHOD=d.verificationMethod;
         if(d.verificationLink)VERIFICATION_LINK=d.verificationLink;
@@ -2132,65 +2198,12 @@ Canva Unlock • Verifikasi Email dan Password
         if(d.waGroup)WA_GROUP=d.waGroup;
         if(d.tgGroup)TG_GROUP=d.tgGroup;
         if(d.tutorialLink)TUTORIAL_LINK=d.tutorialLink
-      }
       applyVerificationContent();
-    } catch(e) {
-      console.warn("Gagal fetch config, menggunakan default.",e);
-    } finally {
-      // Tombol tetap aktif jika Firebase tidak dapat dibaca; data admin tetap diutamakan.
       reportLink.href=WA_GROUP;
       fullQuotaWaBtn.onclick=()=>window.open(WA_GROUP,'_blank','noopener,noreferrer');
       fullQuotaTgBtn.onclick=()=>window.open(TG_GROUP,'_blank','noopener,noreferrer');
       joinGroupBtn.onclick=()=>window.open(WA_GROUP,'_blank','noopener,noreferrer');
       joinGroupGreenBtn.onclick=()=>window.open(WA_GROUP,'_blank','noopener,noreferrer');
-    }
-  }
-  async function checkQuotaFull() {
-    try{
-      const snapshot=await db.collection(ACTIVATIONS_COLLECTION).get();
-      const actualUsed=snapshot.size;
-      const configSnap=await db.collection("admin_config").doc("settings").get();
-      let simulatedQuota=0;
-      if(configSnap.exists&&configSnap.data().simulatedQuota) {
-        simulatedQuota=configSnap.data().simulatedQuota
-      }const effectiveUsed=Math.max(actualUsed,simulatedQuota);
-      const remaining=Math.max(0,MAX_USERS-effectiveUsed);
-      quotaDisplay.innerHTML=`${
-        remaining
-      } / ${
-      MAX_USERS
-    }`;
-    return{
-      isFull:effectiveUsed>=MAX_USERS,used:effectiveUsed,remaining
-    }
-  } catch(e) {
-  console.error("Gagal cek kuota:",e);
-  quotaDisplay.innerHTML=`? / ${
-    MAX_USERS
-  }`;
-  return{
-    isFull:false,used:0,remaining:MAX_USERS
-  }
-  }
-  }
-  async function checkDeviceBlocked() {
-    try{
-      const snapshot=await db.collection(DEVICE_BLOCKED_COLLECTION).where("fingerprint","==",deviceFingerprint).where("expiredAt",">",Date.now()).limit(1).get();
-      if(!snapshot.empty) {
-        const data=snapshot.docs[0].data();
-        const remainingDays=Math.ceil((data.expiredAt-Date.now())/(1000*3600*24));
-        return{
-          blocked:true,remainingDays,reason:data.reason
-        }
-      }return{
-      blocked:false
-    }
-  } catch(e) {
-  console.error("Error cek device blocked:",e);
-  return{
-    blocked:false
-  }
-  }
   }
   async function checkDeviceSpam(currentEmail) {
     try{
@@ -2315,10 +2328,10 @@ Canva Unlock • Verifikasi Email dan Password
       behavior:'smooth',block:'center'
     })
   });
-  async function checkAndDisplayBasedOnStatus() {
+  function checkAndDisplayBasedOnStatus(deviceBlocked,quotaStatus) {
     passwordAttempts=0;
     setVisible(passwordHintBox,false);
-    const deviceBlocked=await checkDeviceBlocked();
+
     if(deviceBlocked.blocked) {
       normalQuotaInfo.style.display='none';
       [fullQuotaSection,videoSection,emailSection,passwordSection,joinSection,blockedEmailSection,warningPopup].forEach(el=>setVisible(el,false));
@@ -2335,7 +2348,7 @@ Canva Unlock • Verifikasi Email dan Password
       return
     }setVisible(deviceBlockedSection,false);
     setVisible(warningPopup,false);
-    const quotaStatus=await checkQuotaFull();
+
     if(quotaStatus.isFull) {
       normalQuotaInfo.style.display='none';
       setVisible(fullQuotaSection,true);
@@ -2471,12 +2484,12 @@ const originalText=setButtonLoading(submitEmailBtn,'Memeriksa Data');
     if(!currentEmail)return showMessage(joinMessage,'Email tidak ditemukan.','error');
     const originalText=setButtonLoading(activateNowBtn,'Mengecek Kuota');
     try{
-      const deviceBlocked=await checkDeviceBlocked();
+      const {device:deviceBlocked,quota:quotaStatus}=await readAccess();
       if(deviceBlocked.blocked) {
         showMessage(joinMessage,'Device Anda diblokir. Refresh halaman.','error');
         setTimeout(()=>location.reload(),2000);
         return
-      }const quotaStatus=await checkQuotaFull();
+      }
       if(quotaStatus.isFull) {
         showMessage(joinMessage,'Maaf, kuota sudah penuh. Refresh halaman.','error');
         setTimeout(()=>location.reload(),2000);
@@ -2500,15 +2513,26 @@ const originalText=setButtonLoading(submitEmailBtn,'Memeriksa Data');
   }
   }
   activateNowBtn.addEventListener('click',handleActivateNow);
-  window.addEventListener('load',async()=> {
+  document.addEventListener('DOMContentLoaded',async()=> {
     applySatisfyingClick();
     const pending=document.getElementById('loading-access');
     try {
-      await fetchAllConfig();
-      await checkAndDisplayBasedOnStatus();
+      firebase.initializeApp(firebaseConfig);
+      db=firebase.firestore();
+      const {settings,device,quota}=await readAccess();
+      applySettings(settings);
+      checkAndDisplayBasedOnStatus(device,quota);
       pending.hidden=true;
     } catch(error) {
-      pending.textContent='Gagal memuat verifikasi. Muat ulang halaman untuk mencoba lagi.';
+      quotaDisplay.textContent='—';
+      pending.textContent='Pemeriksaan belum berhasil. ';
+      const retry=document.createElement('button');
+      retry.type='button';
+      retry.className='verify-btn';
+      retry.textContent='Coba lagi';
+      retry.onclick=()=>location.reload();
+      pending.append(retry);
+      pending.classList.add('access-error');
       console.error(error);
     }
   });
