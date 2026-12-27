@@ -349,7 +349,7 @@
     "Tanya tentang situs ini...": "Ask about this site...",
     "Kirim": "Send",
     "Online siap membantu": "Online, ready to help",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Hi! I am Mujahiid AI. Ask about free Canva Pro, video passwords, ads, verification, quota, groups, or site issues.",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Hi! I am Mujahiid AI. Ask about free Canva Pro, video passwords, ads, verification, quota, groups, or site issues.",
     "Sedang mengetik...": "Typing...",
     "Tulis pertanyaan dulu.": "Please write a question first.",
     "Buka chat AI": "Open AI chat",
@@ -379,7 +379,7 @@
     "Tanya tentang situs ini...": "اسأل عن هذا الموقع...",
     "Kirim": "إرسال",
     "Online siap membantu": "متصل وجاهز للمساعدة",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "مرحباً! أنا مساعد Mujahiid. اسأل عن Canva Pro المجاني، كلمة مرور الفيديو، الإعلانات، التحقق، الحصة، المجموعات، أو مشاكل الموقع.",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "مرحباً! أنا مساعد Mujahiid. اسأل عن Canva Pro المجاني، كلمة مرور الفيديو، الإعلانات، التحقق، الحصة، المجموعات، أو مشاكل الموقع.",
     "Sedang mengetik...": "يكتب الآن...",
     "Tulis pertanyaan dulu.": "اكتب سؤالك أولاً.",
     "Buka chat AI": "فتح دردشة الذكاء الاصطناعي",
@@ -409,7 +409,7 @@
     "Tanya tentang situs ini...": "Pergunte sobre este site...",
     "Kirim": "Enviar",
     "Online siap membantu": "Online, pronto para ajudar",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Olá! Sou a IA Mujahiid. Pergunte sobre Canva Pro grátis, senha do vídeo, anúncios, verificação, cota, grupos ou problemas do site.",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Olá! Sou a IA Mujahiid. Pergunte sobre Canva Pro grátis, senha do vídeo, anúncios, verificação, cota, grupos ou problemas do site.",
     "Sedang mengetik...": "A escrever...",
     "Tulis pertanyaan dulu.": "Escreva uma pergunta primeiro.",
     "Buka chat AI": "Abrir chat IA",
@@ -439,7 +439,7 @@
     "Tanya tentang situs ini...": "Pergunte sobre este site...",
     "Kirim": "Enviar",
     "Online siap membantu": "Online, pronto para ajudar",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Olá! Eu sou a IA Mujahiid. Pergunte sobre Canva Pro grátis, senha do vídeo, anúncios, verificação, cota, grupos ou problemas do site.",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Olá! Eu sou a IA Mujahiid. Pergunte sobre Canva Pro grátis, senha do vídeo, anúncios, verificação, cota, grupos ou problemas do site.",
     "Sedang mengetik...": "Digitando...",
     "Tulis pertanyaan dulu.": "Escreva uma pergunta primeiro.",
     "Buka chat AI": "Abrir chat IA",
@@ -455,7 +455,7 @@
     "Tanya tentang situs ini...": "Pregunta sobre este sitio...",
     "Kirim": "Enviar",
     "Online siap membantu": "En línea, listo para ayudar",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "¡Hola! Soy la IA de Mujahiid. Pregunta sobre Canva Pro gratis, contraseña del video, anuncios, verificación, cupo, grupos o problemas del sitio.",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "¡Hola! Soy la IA de Mujahiid. Pregunta sobre Canva Pro gratis, contraseña del video, anuncios, verificación, cupo, grupos o problemas del sitio.",
     "Sedang mengetik...": "Escribiendo...",
     "Buka chat AI": "Abrir chat IA",
     "Tutup chat": "Cerrar chat",
@@ -470,7 +470,7 @@
     "Tanya tentang situs ini...": "Posez une question sur ce site...",
     "Kirim": "Envoyer",
     "Online siap membantu": "En ligne, prêt à aider",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Bonjour ! Je suis l’IA Mujahiid. Demandez au sujet de Canva Pro gratuit, du mot de passe vidéo, des publicités, de la vérification, du quota, des groupes ou des problèmes du site.",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Bonjour ! Je suis l’IA Mujahiid. Demandez au sujet de Canva Pro gratuit, du mot de passe vidéo, des publicités, de la vérification, du quota, des groupes ou des problèmes du site.",
     "Sedang mengetik...": "Écriture...",
     "Buka chat AI": "Ouvrir le chat IA",
     "Tutup chat": "Fermer le chat",
@@ -485,7 +485,7 @@
     "Tanya tentang situs ini...": "Frage zu dieser Website...",
     "Kirim": "Senden",
     "Online siap membantu": "Online und bereit zu helfen",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Hallo! Ich bin die Mujahiid KI. Frage zu kostenlosem Canva Pro, Video-Passwort, Werbung, Verifizierung, Quote, Gruppen oder Website-Problemen.",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Hallo! Ich bin die Mujahiid KI. Frage zu kostenlosem Canva Pro, Video-Passwort, Werbung, Verifizierung, Quote, Gruppen oder Website-Problemen.",
     "Sedang mengetik...": "Tippt...",
     "Buka chat AI": "KI-Chat öffnen",
     "Tutup chat": "Chat schließen",
@@ -500,7 +500,7 @@
     "Tanya tentang situs ini...": "Bu site hakkında sorun...",
     "Kirim": "Gönder",
     "Online siap membantu": "Çevrimiçi, yardıma hazır",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Merhaba! Ben Mujahiid AI. Ücretsiz Canva Pro, video şifresi, reklamlar, doğrulama, kota, gruplar veya site sorunları hakkında sorabilirsiniz.",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Merhaba! Ben Mujahiid AI. Ücretsiz Canva Pro, video şifresi, reklamlar, doğrulama, kota, gruplar veya site sorunları hakkında sorabilirsiniz.",
     "Sedang mengetik...": "Yazıyor...",
     "Buka chat AI": "AI sohbeti aç",
     "Tutup chat": "Sohbeti kapat",
@@ -515,7 +515,7 @@
     "Tanya tentang situs ini...": "इस साइट के बारे में पूछें...",
     "Kirim": "भेजें",
     "Online siap membantu": "ऑनलाइन, मदद के लिए तैयार",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "नमस्ते! मैं Mujahiid AI हूँ। मुफ्त Canva Pro, वीडियो पासवर्ड, विज्ञापन, सत्यापन, कोटा, समूह या साइट समस्या के बारे में पूछें।",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "नमस्ते! मैं Mujahiid AI हूँ। मुफ्त Canva Pro, वीडियो पासवर्ड, विज्ञापन, सत्यापन, कोटा, समूह या साइट समस्या के बारे में पूछें।",
     "Sedang mengetik...": "टाइप कर रहा है...",
     "Buka chat AI": "AI चैट खोलें",
     "Tutup chat": "चैट बंद करें",
@@ -530,7 +530,7 @@
     "Tanya tentang situs ini...": "询问有关此网站的问题...",
     "Kirim": "发送",
     "Online siap membantu": "在线，随时帮助",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "你好！我是 Mujahiid AI。你可以询问免费 Canva Pro、视频密码、广告、验证、名额、群组或网站问题。",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "你好！我是 Mujahiid AI。你可以询问免费 Canva Pro、视频密码、广告、验证、名额、群组或网站问题。",
     "Sedang mengetik...": "正在输入...",
     "Buka chat AI": "打开 AI 聊天",
     "Tutup chat": "关闭聊天",
@@ -545,7 +545,7 @@
     "Tanya tentang situs ini...": "このサイトについて質問...",
     "Kirim": "送信",
     "Online siap membantu": "オンライン、サポート可能",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "こんにちは！Mujahiid AIです。無料Canva Pro、動画パスワード、広告、確認、枠、グループ、サイトの問題について質問できます。",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "こんにちは！Mujahiid AIです。無料Canva Pro、動画パスワード、広告、確認、枠、グループ、サイトの問題について質問できます。",
     "Sedang mengetik...": "入力中...",
     "Buka chat AI": "AIチャットを開く",
     "Tutup chat": "チャットを閉じる",
@@ -560,7 +560,7 @@
     "Tanya tentang situs ini...": "이 사이트에 대해 질문...",
     "Kirim": "보내기",
     "Online siap membantu": "온라인, 도움 준비 완료",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "안녕하세요! 저는 Mujahiid AI입니다. 무료 Canva Pro, 동영상 비밀번호, 광고, 인증, 할당량, 그룹 또는 사이트 문제를 질문하세요.",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "안녕하세요! 저는 Mujahiid AI입니다. 무료 Canva Pro, 동영상 비밀번호, 광고, 인증, 할당량, 그룹 또는 사이트 문제를 질문하세요.",
     "Sedang mengetik...": "입력 중...",
     "Buka chat AI": "AI 채팅 열기",
     "Tutup chat": "채팅 닫기",
@@ -575,7 +575,7 @@
     "Tanya tentang situs ini...": "Tanya tentang laman ini...",
     "Kirim": "Hantar",
     "Online siap membantu": "Online, sedia membantu",
-    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, iklan, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Hai! Saya AI Mujahiid. Tanya tentang Canva Pro percuma, kata laluan video, iklan, pengesahan, kuota, grup atau masalah laman.",
+    "Halo! Saya AI Mujahiid. Silakan tanya masalah Canva Pro Gratis, halaman metode, verifikasi Canva, password video, akses spesial, kuota, device diblokir, atau pilihan VIP di MujaPrime.": "Hai! Saya AI Mujahiid. Tanya tentang Canva Pro percuma, kata laluan video, iklan, pengesahan, kuota, grup atau masalah laman.",
     "Sedang mengetik...": "Sedang menaip...",
     "Buka chat AI": "Buka sembang AI",
     "Tutup chat": "Tutup sembang",
@@ -989,7 +989,7 @@
     if (!raw) {
       return make(
         "Pertanyaan kosong",
-        "Silakan tulis pertanyaan lebih jelas ya kak. Contoh: password Canva salah, iklan tidak terbuka, email sudah terdaftar, device diblokir, kuota penuh, atau verifikasi Canva gagal.",
+        "Silakan tulis pertanyaan lebih jelas ya kak. Contoh: password Canva salah, akses spesial, email sudah terdaftar, device diblokir, kuota penuh, atau verifikasi Canva gagal.",
         "Empty question",
         "Please write the question more clearly. Example: Canva password is wrong, ads do not open, email already registered, device blocked, quota full, or Canva verification failed."
       );
@@ -998,7 +998,7 @@
     if (has(["halo", "hai", "assalamualaikum", "pagi", "siang", "malam", "min", "admin"])) {
       return make(
         "Halo, selamat datang di Mujahiid",
-        "Saya AI Mujahiid. Saya bantu masalah Canva Pro Gratis, password video, iklan, verifikasi email, kuota, device dibatasi, grup WhatsApp/Telegram, dan kendala halaman situs ini. Tulis kendalanya ya kak, nanti saya jawab sesuai penyebab dan solusinya.",
+        "Saya AI Mujahiid. Saya bantu masalah Canva Pro Gratis, password video, akses spesial, verifikasi email, kuota, device dibatasi, grup WhatsApp/Telegram, dan kendala halaman situs ini. Tulis kendalanya ya kak, nanti saya jawab sesuai penyebab dan solusinya.",
         "Hello, welcome to Mujahiid",
         "I am Mujahiid AI. I can help with free Canva Pro access, video passwords, ads, email verification, quota, device limitations, WhatsApp/Telegram groups, and site issues. Tell me the issue and I will answer with the cause and solution."
       );
@@ -1025,18 +1025,18 @@
     if (has(["halaman metode", "metode akses", "via password", "via iklan", "metode password", "metode iklan", "lewati iklan", "join canva tidak", "lihat password tidak"])) {
       return make(
         "Solusi halaman metode",
-        "Di halaman metode ada 2 jalan gratis: Via Password dan Via Iklan. Via Password: klik Join Canva lalu lanjut ke halaman verifikasi, sedangkan Lihat Password membuka video untuk mendapatkan password 3 huruf. Via Iklan: isi email, pastikan kuota tersedia, izinkan pop-up/cookie, matikan VPN/adblock, lalu klik Lewati Iklan Sekarang. Jika metode iklan dinonaktifkan/kuota penuh/device sudah pernah daftar, gunakan metode password atau coba lagi nanti; kalau butuh cepat, pilih Canva Pro VIP di MujaPrime.biz.id.",
+        "Pilih Via Password untuk akses gratis, Canva Pro VIP Member untuk bantuan prioritas, atau Canva Pro Spesial jika memiliki password khusus dari admin.",
         "Method page solution",
-        "The method page has 2 free routes: Password and Ads. Password: tap Join Canva and continue to verification, while See Password opens the video for the 3-letter password. Ads: enter email, make sure quota is available, allow pop-ups/cookies, disable VPN/adblock, then tap Skip Ads Now. If ads are disabled/quota full/device already registered, use password method or try later; for faster access choose VIP Canva Pro on MujaPrime.biz.id."
+        "Choose Password for free access, VIP Member for priority support, or Special with an invitation password."
       );
     }
 
     if (has(["canva gratis", "canva free", "akses gratis", "free canva", "canva pro gratis", "cara masuk canva", "join canva", "cara dapat canva", "cara ambil canva"])) {
       return make(
         "Cara akses Canva Pro Gratis",
-        "Langkahnya:\n1. Buka halaman Canva Pro Gratis di situs Mujahiid.\n2. Pilih metode yang tersedia, misalnya password video atau metode iklan.\n3. Kalau pakai password, tonton video panduan dan ambil password sesuai instruksi.\n4. Masukkan password di halaman akses/verifikasi.\n5. Isi email Gmail aktif dan nomor WhatsApp jika diminta halaman.\n\nJangan skip instruksi karena password atau syarat verifikasi bisa muncul di bagian tertentu.",
+        "Klik Lihat Password, catat tiga huruf dari video, lalu klik Join Canva dan ikuti verifikasi.",
         "How to access free Canva Pro",
-        "Steps:\n1. Open the Free Canva Pro page on Mujahiid.\n2. Choose the available method, such as video password or ads.\n3. If using a password, watch the guide video and take the password as instructed.\n4. Enter it on the access/verification page.\n5. Fill active Gmail and WhatsApp if requested.\n\nDo not skip the instructions because the password or verification requirement may appear in a specific part."
+        "Select Lihat Password, note the three letters in the video and select Join Canva to verify."
       );
     }
 
@@ -1058,14 +1058,6 @@
       );
     }
 
-    if (has(["iklan", "ads", "adsterra", "skip iklan", "lewati iklan", "iklan tidak terbuka", "tidak bisa daftar", "daftar gagal", "link iklan"])) {
-      return make(
-        "Metode iklan tidak bisa dibuka",
-        "Penyebab:\n- Browser memblokir pop-up, cookie, atau redirect iklan.\n- Adblock/VPN aktif.\n- Kuota iklan sedang penuh.\n- Device sudah pernah daftar atau terlalu banyak mencoba.\n\nSolusi:\n1. Pakai Chrome.\n2. Matikan adblock dan VPN sementara.\n3. Izinkan pop-up/cookie.\n4. Jangan spam klik/daftar dari device yang sama.\n5. Jika sudah pernah daftar, tunggu 24 jam atau gunakan metode password bila tersedia.",
-        "Ads method cannot open",
-        "Cause:\n- Browser blocks pop-ups, cookies, or ad redirects.\n- Adblock/VPN is active.\n- Ads quota is full.\n- The device has registered before or tried too many times.\n\nSolution:\n1. Use Chrome.\n2. Temporarily disable adblock and VPN.\n3. Allow pop-ups/cookies.\n4. Do not spam clicks/registration from the same device.\n5. If already registered, wait 24 hours or use password method if available."
-      );
-    }
 
     if (has(["email sudah terdaftar", "email terdaftar", "email sudah digunakan", "email dipakai", "already registered", "gmail sudah", "email gagal"])) {
       return make(
@@ -1142,7 +1134,7 @@
     if (has(["poin", "tukar poin", "reward", "hadiah", "klaim poin"])) {
       return make(
         "Poin/reward",
-        "Untuk situs Mujahiid Canva Pro Gratis, fokus utamanya adalah akses gratis melalui panduan/password/iklan. Jika kakak melihat fitur poin atau reward di halaman tertentu, ikuti instruksi yang tampil di halaman. Jika poin tidak terbaca atau error, kirim screenshot ke admin karena perlu dicek manual.",
+        "Untuk situs Mujahiid Canva Pro Gratis, fokus utamanya adalah akses gratis melalui panduan password. Jika kakak melihat fitur poin atau reward di halaman tertentu, ikuti instruksi yang tampil di halaman. Jika poin tidak terbaca atau error, kirim screenshot ke admin karena perlu dicek manual.",
         "Points/reward",
         "For Mujahiid free Canva Pro, the main focus is free access through guide/password/ads. If you see points or rewards on a page, follow the instructions shown there. If points are not readable or error, send a screenshot to admin for manual checking."
       );
@@ -1186,7 +1178,7 @@
 
     return make(
       "Bantuan Mujahiid",
-      `Saya paham pertanyaan kakak: "${raw}".\n\nJawaban umum untuk situs Mujahiid:\n- Jika masalah Canva Pro Gratis, cek metode password/video atau iklan.\n- Jika password salah, tonton ulang video tanpa skip.\n- Jika iklan/daftar gagal, matikan adblock/VPN, izinkan pop-up/cookie, dan cek kuota.\n- Jika email sudah terdaftar atau device dibatasi, jangan spam daftar; tunggu atau hubungi admin.\n- Jika halaman error, refresh paksa atau hapus cache.\n\nAgar saya jawab lebih tepat, tulis bagian yang bermasalah: password, iklan, email terdaftar, device diblokir, kuota, verifikasi, grup, YouTube, akun, atau halaman error.`,
+      `Saya paham pertanyaan kakak: "${raw}".\n\nJawaban umum untuk situs Mujahiid:\n- Jika masalah Canva Pro Gratis, cek metode password video.\n- Jika password salah, tonton ulang video tanpa skip.\n- Jika email sudah terdaftar atau device dibatasi, jangan spam daftar; tunggu atau hubungi admin.\n- Jika halaman error, refresh paksa atau hapus cache.\n\nAgar saya jawab lebih tepat, tulis bagian yang bermasalah: password, iklan, email terdaftar, device diblokir, kuota, verifikasi, grup, YouTube, akun, atau halaman error.`,
       "Mujahiid help",
       `I understand your question: "${raw}".\n\nGeneral answer for Mujahiid:\n- For free Canva Pro issues, check password/video or ads method.\n- If password is wrong, rewatch the video without skipping.\n- If ads/registration fails, disable adblock/VPN, allow pop-ups/cookies, and check quota.\n- If email is registered or device limited, do not spam; wait or contact admin.\n- If page errors, force refresh or clear cache.\n\nFor a more accurate answer, mention the problem: password, ads, registered email, blocked device, quota, verification, group, YouTube, account, or page error.`
     );

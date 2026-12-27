@@ -11,19 +11,15 @@
   <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-      <link rel="stylesheet" href="/theme.css?v=20260808">
-    <script src="/ai-web-config.js?v=20260808"></script>
-    <script src="/theme.js?v=20260808"></script>
+      <link rel="stylesheet" href="/theme.css?v=20260808b">
+    <script src="/ai-web-config.js?v=20260808b"></script>
+    <script src="/theme.js?v=20260808b"></script>
     <link rel="icon" type="image/png" href="/logo-mujahiid.png">
   <title>Metode Akses Canva Pro - Mujahiid</title>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore, doc, getDoc, setDoc, updateDoc, increment,
-      collection, addDoc, query, where, getDocs, serverTimestamp, deleteDoc
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
+    import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
    // =============== KONFIGURASI FIREBASE ===============
     const firebaseConfig = {
         apiKey: "AIzaSyAcN0uaLfWmxp3ZBbWIomPXHenx3gjr5-w",
@@ -37,23 +33,9 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const iklanSettingsRef = doc(db, "settings", "iklanMethod");
     const adminConfigRef = doc(db, "admin_config", "settings");
-    const registrationsCollection = collection(db, "iklanRegistrations");
-    const PASSWORD_METHOD_LINK = "/verifikasi-canva";
     const DEFAULT_YOUTUBE_VERIFIKASI_LINK = "https://youtu.be/jjqptkhjkx4";
     let youtubeVerifikasiLink = DEFAULT_YOUTUBE_VERIFIKASI_LINK;
-
-    const svg = {
-      mail: `<svg class="muja-modal-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4V6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 7l7 6 7-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      clock: `<svg class="muja-modal-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      check: `<svg class="muja-modal-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      alert: `<svg class="muja-modal-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l9 16H3L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 17h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`,
-      key: `<svg class="muja-btn-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 10a4 4 0 11-1.15-2.8L21 15.35V19h-3.7v-2.65h-2.7V14l-1.75-1.75A4 4 0 0114 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 10h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`,
-      rocket: `<svg class="muja-btn-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 4c3.6.45 6.05 2.9 7 7-3.15 1.05-5.65 3.35-7.5 6.5L9 14l-2.5-2.5C9.65 9.65 11.95 7.15 13 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 16l-3 3M15 9h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`,
-      whatsapp: `<svg class="muja-btn-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.88-9.88 9.88"/></svg>`,
-      telegram: `<svg class="muja-btn-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 100 24 12 12 0 000-24zm5.9 8.22l-1.98 9.28c-.14.66-.53.82-1.08.51l-3-2.21-1.45 1.39c-.16.16-.3.3-.6.3l.21-3.05 5.56-5.02c.24-.21-.05-.33-.37-.12l-6.87 4.32-2.96-.92c-.64-.2-.66-.64.14-.95l11.57-4.46c.54-.2 1.01.13.83.94z"/></svg>`
-    };
 
     function normalizeYoutubeVerifikasiLink(link) {
       const value = typeof link === 'string' ? link.trim() : '';
@@ -91,299 +73,13 @@
       }
     }
 
-    function generateDeviceId() {
-      let deviceId = localStorage.getItem('mujahiid_device_id');
-      if (!deviceId) {
-        const timestamp = Date.now();
-        const random = Math.random().toString(36).substring(2, 15);
-        const navInfo = navigator.userAgent.replace(/[^a-zA-Z0-9]/g, '').substring(0, 20);
-        deviceId = `${timestamp}_${random}_${navInfo}`;
-        localStorage.setItem('mujahiid_device_id', deviceId);
-      }
-      return deviceId;
-    }
-
-    function getDeviceId() {
-      return localStorage.getItem('mujahiid_device_id') || generateDeviceId();
-    }
-
-    async function checkDeviceAlreadyRegistered() {
-      try {
-        const deviceId = getDeviceId();
-        const q = query(registrationsCollection, where("deviceId", "==", deviceId));
-        const querySnapshot = await getDocs(q);
-        if (querySnapshot.empty) return { registered: false };
-
-        const docData = querySnapshot.docs[0].data();
-        const docId = querySnapshot.docs[0].id;
-        const registeredAt = docData.registeredAt?.toDate() || new Date();
-        const now = new Date();
-        const hoursDiff = (now - registeredAt) / (1000 * 60 * 60);
-
-        if (hoursDiff < 24) {
-          const remainingHours = Math.ceil(24 - hoursDiff);
-          return { registered: true, canAccess: true, remainingHours, email: docData.email, docId };
-        }
-
-        await deleteDoc(doc(registrationsCollection, docId));
-        const countSnap = await getDocs(registrationsCollection);
-        await updateDoc(iklanSettingsRef, { quotaUsed: countSnap.size });
-        return { registered: false };
-      } catch (error) {
-        console.error('Gagal cek registrasi:', error);
-        return { registered: false };
-      }
-    }
-
-    async function getIklanSettings() {
-      try {
-        const snap = await getDoc(iklanSettingsRef);
-        if (snap.exists()) {
-          return {
-            quota: snap.data().quota || 100,
-            quotaUsed: snap.data().quotaUsed || 0,
-            isEnabled: snap.data().isEnabled !== false,
-            targetLink: snap.data().targetLink || 'https://www.canva.com/',
-            waLink: snap.data().waLink || 'https://chat.whatsapp.com/example',
-            tgLink: snap.data().tgLink || 'https://t.me/Mujahiid02'
-          };
-        }
-
-        const defaultSettings = {
-          quota: 100,
-          quotaUsed: 0,
-          isEnabled: true,
-          targetLink: 'https://www.canva.com/',
-          waLink: 'https://chat.whatsapp.com/example',
-          tgLink: 'https://t.me/Mujahiid02'
-        };
-        await setDoc(iklanSettingsRef, defaultSettings);
-        return defaultSettings;
-      } catch (error) {
-        console.error('Gagal ambil setting:', error);
-        return null;
-      }
-    }
-
-    function closeAllDialogs() {
-      ['email-dialog-popup', 'quota-full-popup', 'success-popup', 'already-registered-popup'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.remove();
-      });
-      document.body.style.overflow = '';
-    }
-
-    function showAlreadyRegisteredDialog(email, remainingHours) {
-      closeAllDialogs();
-      const dialogHTML = `
-        <div class="muja-modal-overlay" id="already-registered-popup">
-          <div class="muja-modal-backdrop" onclick="window.closeAllDialogs()"></div>
-          <div class="muja-modal-box">
-            <div class="muja-modal-icon muja-modal-blue">${svg.clock}</div>
-            <h3 class="muja-modal-title">Sudah Terdaftar</h3>
-            <p class="muja-modal-sub">Email: <strong>${email}</strong></p>
-            <div class="muja-modal-alert">
-              <p>Anda sudah memakai metode iklan hari ini.</p>
-              <p>Gunakan metode password untuk akses tambahan.</p>
-              <p class="muja-small">Tersedia lagi dalam <strong>${remainingHours} jam</strong></p>
-            </div>
-            <a href="${PASSWORD_METHOD_LINK}" class="muja-modal-btn muja-modal-btn-blue">${svg.key} Akses Metode Password</a>
-            <button onclick="window.closeAllDialogs()" class="muja-modal-btn muja-modal-btn-ghost">Tutup</button>
-          </div>
-        </div>`;
-      document.body.insertAdjacentHTML('beforeend', dialogHTML);
-      document.body.style.overflow = 'hidden';
-    }
-
-    function showEmailDialog(quotaAvailable, totalQuota) {
-      closeAllDialogs();
-      const percent = Math.max(0, Math.min(100, (quotaAvailable / totalQuota) * 100));
-      const dialogHTML = `
-        <div class="muja-modal-overlay" id="email-dialog-popup">
-          <div class="muja-modal-backdrop" onclick="window.closeAllDialogs()"></div>
-          <div class="muja-modal-box">
-            <div class="muja-modal-icon muja-modal-orange">${svg.mail}</div>
-            <h3 class="muja-modal-title">Metode Lewati Iklan</h3>
-            <p class="muja-modal-sub">Daftar email untuk lanjut akses Canva Pro gratis tanpa password.</p>
-            <p class="muja-modal-note">1 device hanya bisa daftar 1 kali per 24 jam</p>
-
-            <div class="muja-quota">
-              <div class="muja-quota-label">
-                <span>Kuota tersedia</span>
-                <strong>${quotaAvailable}/${totalQuota}</strong>
-              </div>
-              <div class="muja-quota-track"><div class="muja-quota-fill" style="width:${percent}%"></div></div>
-            </div>
-
-            <input type="email" id="user-email-input" placeholder="Masukkan email Anda" class="muja-modal-input" autocomplete="email">
-            <button id="submit-email-btn" class="muja-modal-btn muja-modal-btn-orange">${svg.rocket} Lanjutkan</button>
-            <p class="muja-modal-note">Pastikan email aktif agar data pendaftaran tersimpan.</p>
-          </div>
-        </div>`;
-      document.body.insertAdjacentHTML('beforeend', dialogHTML);
-      document.body.style.overflow = 'hidden';
-      document.getElementById('submit-email-btn').addEventListener('click', submitEmailRegistration);
-      document.getElementById('user-email-input').addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') submitEmailRegistration();
-      });
-    }
-
-    async function submitEmailRegistration() {
-      const emailInput = document.getElementById('user-email-input');
-      if (!emailInput) return;
-
-      const email = emailInput.value.trim();
-      if (!email || !email.includes('@') || !email.includes('.')) {
-        emailInput.classList.add('muja-shake');
-        setTimeout(() => emailInput.classList.remove('muja-shake'), 500);
-        return;
-      }
-
-      const submitBtn = document.getElementById('submit-email-btn');
-      if (!submitBtn) return;
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `${svg.rocket} Memproses`;
-
-      try {
-        const deviceCheck = await checkDeviceAlreadyRegistered();
-        if (deviceCheck.registered && deviceCheck.canAccess) {
-          closeAllDialogs();
-          showAlreadyRegisteredDialog(deviceCheck.email, deviceCheck.remainingHours);
-          return;
-        }
-
-        const settings = await getIklanSettings();
-        if (!settings || !settings.isEnabled) {
-          alert('Metode iklan sedang dinonaktifkan sementara. Coba lagi nanti.');
-          closeAllDialogs();
-          return;
-        }
-
-        const countSnap = await getDocs(registrationsCollection);
-        const currentCount = countSnap.size;
-
-        if (currentCount >= settings.quota) {
-          showQuotaFullPopup(settings.waLink, settings.tgLink);
-          return;
-        }
-
-        const deviceId = getDeviceId();
-        const newReg = {
-          email,
-          deviceId,
-          registeredAt: serverTimestamp(),
-          targetLink: settings.targetLink,
-          userAgent: navigator.userAgent.substring(0, 100)
-        };
-
-        await addDoc(registrationsCollection, newReg);
-        await updateDoc(iklanSettingsRef, { quotaUsed: increment(1) });
-        closeAllDialogs();
-        showSuccessAndRedirect(settings.targetLink);
-      } catch (error) {
-        console.error('Gagal daftar:', error);
-        alert('Gagal memproses. Silakan coba lagi.');
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = `${svg.rocket} Lanjutkan`;
-      }
-    }
-
-    function showSuccessAndRedirect(link) {
-      closeAllDialogs();
-      const successHTML = `
-        <div class="muja-modal-overlay" id="success-popup">
-          <div class="muja-modal-backdrop" onclick="window.closeAllDialogs()"></div>
-          <div class="muja-modal-box">
-            <div class="muja-modal-icon muja-modal-success">${svg.check}</div>
-            <h3 class="muja-modal-title">Berhasil Terdaftar</h3>
-            <p class="muja-modal-sub">Klik tombol di bawah untuk memulai lewati iklan dan masuk Canva Pro.</p>
-            <a href="${link}" target="_blank" class="muja-modal-btn muja-modal-btn-orange">${svg.rocket} Lewati Iklan Sekarang</a>
-            <button onclick="window.closeAllDialogs()" class="muja-modal-btn muja-modal-btn-ghost">Tutup</button>
-          </div>
-        </div>`;
-      document.body.insertAdjacentHTML('beforeend', successHTML);
-      document.body.style.overflow = 'hidden';
-    }
-
-    function showQuotaFullPopup(waLink, tgLink) {
-      closeAllDialogs();
-      const fullHTML = `
-        <div class="muja-modal-overlay" id="quota-full-popup">
-          <div class="muja-modal-backdrop" onclick="window.closeAllDialogs()"></div>
-          <div class="muja-modal-box">
-            <div class="muja-modal-icon muja-modal-red">${svg.alert}</div>
-            <h3 class="muja-modal-title">Kuota Habis</h3>
-            <p class="muja-modal-sub">Kuota hari ini sudah penuh. Coba besok atau bergabung ke grup untuk info update.</p>
-            <div class="muja-modal-social">
-              <a href="${waLink}" target="_blank" class="muja-modal-btn muja-modal-btn-wa">${svg.whatsapp} WhatsApp</a>
-              <a href="${tgLink}" target="_blank" class="muja-modal-btn muja-modal-btn-tg">${svg.telegram} Telegram</a>
-            </div>
-            <button onclick="window.closeAllDialogs()" class="muja-modal-btn muja-modal-btn-ghost">Tutup</button>
-          </div>
-        </div>`;
-      document.body.insertAdjacentHTML('beforeend', fullHTML);
-      document.body.style.overflow = 'hidden';
-    }
-
-    async function handleIklanClick(event) {
-      event.preventDefault();
-      const btn = document.getElementById('iklan-join-btn');
-
-      if (btn) {
-        btn.innerHTML = `<span class="muja-loading-dot"></span> Memeriksa`;
-        btn.disabled = true;
-      }
-
-      try {
-        const deviceCheck = await checkDeviceAlreadyRegistered();
-        if (deviceCheck.registered && deviceCheck.canAccess) {
-          showAlreadyRegisteredDialog(deviceCheck.email, deviceCheck.remainingHours);
-          return;
-        }
-
-        const settings = await getIklanSettings();
-        if (!settings || !settings.isEnabled) {
-          alert('Metode iklan sedang dinonaktifkan. Silakan gunakan metode lain.');
-          return;
-        }
-
-        const countSnap = await getDocs(registrationsCollection);
-        const currentCount = countSnap.size;
-
-        if (currentCount >= settings.quota) {
-          showQuotaFullPopup(settings.waLink, settings.tgLink);
-        } else {
-          showEmailDialog(settings.quota - currentCount, settings.quota);
-        }
-      } catch (error) {
-        console.error('Error:', error);
-        alert('Terjadi kesalahan. Silakan coba lagi.');
-      } finally {
-        if (btn) {
-          btn.innerHTML = `<svg class="muja-btn-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v10H4V6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 9l5 2-5 2V9z" fill="currentColor"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Join Canva`;
-          btn.disabled = false;
-        }
-      }
-    }
-
-    window.closeAllDialogs = closeAllDialogs;
-    window.handleIklanClick = handleIklanClick;
-    window.showQuotaFullPopup = showQuotaFullPopup;
-    window.showEmailDialog = showEmailDialog;
-    window.showAlreadyRegisteredDialog = showAlreadyRegisteredDialog;
-
-    window.addEventListener('DOMContentLoaded', () => {
-      generateDeviceId();
       applyYoutubeVerifikasiLink(DEFAULT_YOUTUBE_VERIFIKASI_LINK);
       syncYoutubeVerifikasiFromAdmin();
-      const iklanBtn = document.getElementById('iklan-join-btn');
-      if (iklanBtn) iklanBtn.addEventListener('click', handleIklanClick);
-    });
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com?v=20260808">
+  <link rel="preconnect" href="https://fonts.googleapis.com?v=20260808b">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap&v=20260808" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap&v=20260808b" rel="stylesheet">
 
   <style>
     :root {
@@ -858,11 +554,11 @@
       background: radial-gradient(circle at 20% 0%, rgba(98,160,255,.20), transparent 15rem);
     }
 
-    .muja-method-ads {
+    .muja-method-member {
       color: var(--orange);
     }
 
-    .muja-method-ads::before {
+    .muja-method-member::before {
       background: radial-gradient(circle at 20% 0%, rgba(255,138,36,.21), transparent 15rem);
     }
 
@@ -1776,7 +1472,7 @@
       <a class="muja-brand" href="https://mujaprime.web.id/" aria-label="Mujahiid Canva Pro">
         <span class="brand-mark" aria-hidden="true">
           <img src="/logo-canva.png" style="display:none" alt="">
-          <img src="/logo-mujahiid.png?v=20260808" alt="Logo Mujahiid">
+          <img src="/logo-mujahiid.png?v=20260808b" alt="Logo Mujahiid">
         </span>
         <span>
           <span class="muja-brand-title">Mujahiid</span>
@@ -1813,23 +1509,22 @@
           </div>
         
           <p class="muja-desc">
-            Pilih cara masuk yang paling mudah. Bisa via password, lewati iklan tanpa password,
-            atau upgrade VIP untuk akses prioritas yang lebih cepat dan dibantu admin.
+            Pilih akses gratis dengan password, layanan VIP dari MujaPrime, atau akses spesial jika Anda punya undangan.
           </p>
           <div class="muja-hero-note">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 17h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-            <span>Password 3 huruf muncul di video. Untuk metode iklan, satu device hanya bisa daftar satu kali per 24 jam.</span>
+            <span>Untuk akses gratis, pilih Lihat Password dan catat tiga huruf yang muncul di video.</span>
           </div>
         </div>
 
         <div class="muja-showcase" aria-hidden="true">
           <div class="muja-orbit"></div>
           <div class="muja-logo-hero">
-            <img src="/logo-canva.png?v=20260808" alt="">
+            <img src="/logo-canva.png?v=20260808b" alt="">
           </div>
           <div class="muja-floating-card muja-float-1">
             <svg viewBox="0 0 24 24" fill="none"><path d="M7 10V8a5 5 0 0110 0v2M6 10h12v9H6z" stroke="currentColor" stroke-width="2"/></svg>
-            <span>Free Access<small>Password atau Iklan</small></span>
+            <span>Free Access<small>Via Password</small></span>
           </div>
           <div class="muja-floating-card muja-float-2">
             <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 10-13h-7V2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -1872,73 +1567,69 @@
           </div>
         </article>
 
-        <article class="muja-method muja-method-ads">
+        <article class="muja-method muja-method-member">
           <div class="muja-method-top">
             <span class="muja-tag">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v10H4V6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 9l5 2-5 2V9z" fill="currentColor"/></svg>
-              Iklan
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.3 4.65 5.13.74-3.71 3.62.88 5.11L12 14.7l-4.6 2.42.88-5.11-3.71-3.62 5.13-.74L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              VIP
             </span>
             <span class="muja-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v10H4V6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 9l5 2-5 2V9z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.3 4.65 5.13.74-3.71 3.62.88 5.11L12 14.7l-4.6 2.42.88-5.11-3.71-3.62 5.13-.74L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
             </span>
           </div>
 
           <div class="muja-method-body">
             <div class="muja-step">Metode 2</div>
-            <h2 class="muja-method-title">Via Iklan</h2>
-            <p class="muja-method-desc">Lewati iklan tanpa password untuk masuk ke Canva Pro.</p>
+            <h2 class="muja-method-title">Canva Pro VIP Member</h2>
+            <p class="muja-method-desc">Dapatkan akses prioritas dengan bantuan admin MujaPrime.</p>
             <ul class="muja-list">
               <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19.5 6.4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Tanpa password</li>
-              <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19.5 6.4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Kuota mengikuti sistem</li>
+              <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19.5 6.4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Dukungan admin</li>
             </ul>
           </div>
 
           <div class="muja-actions">
-            <button id="iklan-join-btn" class="muja-btn muja-btn-orange" type="button">
-              <svg class="muja-btn-svg" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v10H4V6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 9l5 2-5 2V9z" fill="currentColor"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              Join Canva
-            </button>
-            <a href="https://youtu.be/4vwCrZsM8UQ" class="muja-btn muja-btn-ghost">
-              <svg class="muja-btn-svg" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>
-              Tutorial
-            </a>
-          </div>
-        </article>
-      </section>
-
-      <div class="muja-section-title">Upgrade Premium</div>
-
-      <section class="muja-vip" aria-label="Canva Pro VIP">
-        <div class="muja-vip-grid">
-          <div>
-            <div class="muja-vip-badge">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.3 4.65 5.13.74-3.71 3.62.88 5.11L12 14.7l-4.6 2.42.88-5.11-3.71-3.62 5.13-.74L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-              VIP Member
-            </div>
-            <h2>Canva Pro VIP</h2>
-            <p>Jadi bagian dari member admin: tanpa password, tanpa iklan, proses lebih cepat, dan lebih rapi untuk pemakaian jangka panjang.</p>
-          </div>
-
-          <div class="muja-perks">
-            <div class="muja-perk"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 10-13h-7V2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Akses Instan</div>
-            <div class="muja-perk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tanpa Iklan</div>
-            <div class="muja-perk"><svg viewBox="0 0 24 24" fill="none"><path d="M7 10V8a5 5 0 0110 0v2M6 10h12v9H6z" stroke="currentColor" stroke-width="2"/></svg>Tanpa Password</div>
-            <div class="muja-perk"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6z" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>Kumpulkan Poin</div>
-          </div>
-        </div>
-
-        <div class="muja-vip-actions">
           <a href="https://mujaprime.biz.id" class="muja-btn muja-btn-gold">
             <svg class="muja-btn-svg" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.3 4.65 5.13.74-3.71 3.62.88 5.11L12 14.7l-4.6 2.42.88-5.11-3.71-3.62 5.13-.74L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
             Akses VIP
           </a>
-          <a href="https://www.mujaprime.biz.id/update-and-apk/MujaPrime_2.2_Android.apk">
+          <a class="muja-btn muja-btn-ghost" href="https://www.mujaprime.biz.id/update-and-apk/MujaPrime_2.2_Android.apk">
             <svg class="muja-btn-svg" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6z" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>
             Download Apk
           </a>
+
+          </div>
+        </article>
+      </section>
+      <div class="muja-section-title">Akses Khusus</div>
+      <section class="muja-vip" aria-labelledby="special-title">
+        <div class="muja-vip-grid">
+          <div>
+            <h2 id="special-title">Canva Pro Spesial</h2>
+            <p>Masukkan password khusus dari admin untuk membuka undangan Canva Pro.</p>
+          </div>
+          <form id="special" style="display:grid;gap:10px;min-width:0;position:relative;z-index:1">
+            <label for="special-key">Password spesial</label>
+            <input id="special-key" type="password" required maxlength="256" autocomplete="off" placeholder="Masukkan password" style="width:100%;min-width:0;padding:14px;border:1px solid #9998;border-radius:14px;background:#8881;color:inherit;font-size:16px">
+            <button class="muja-btn muja-btn-gold" type="submit">Buka Akses Spesial</button>
+            <span role="status" aria-live="polite"></span>
+          </form>
         </div>
       </section>
-
+      <script>
+        document.querySelector('#special').addEventListener('submit',async event=>{
+          event.preventDefault();
+          const form=event.currentTarget, button=form.querySelector('button'), status=form.querySelector('[role=status]');
+          button.disabled=true;
+          status.textContent='Memeriksa akses…';
+          try {
+            const response=await fetch('/api/special',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:form.querySelector('input').value})});
+            if(response.ok) location.assign((await response.json()).url);
+            else status.textContent=response.status===403?'Password salah. Silakan coba lagi.':'Akses spesial belum tersedia. Hubungi admin.';
+          } catch {status.textContent='Koneksi gagal. Silakan coba lagi.'}
+          finally {button.disabled=false}
+        });
+      </script>
       <div class="muja-section-title">Komunitas</div>
 
       <section class="muja-community" aria-label="Komunitas">

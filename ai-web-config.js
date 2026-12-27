@@ -35,9 +35,7 @@ PETA HALAMAN SITUS MUJAHIID:
    - Berisi pilihan akses Canva Pro Gratis.
    - Metode 1: Via Password. Pelanggan klik Join Canva lalu diarahkan ke halaman verifikasi Canva. Password 3 huruf ada di video panduan.
    - Tombol Lihat Password membuka video YouTube panduan. Pelanggan harus menonton sesuai arahan dan jangan skip.
-   - Metode 2: Via Iklan. Pelanggan memasukkan email/Gmail, sistem cek pengaturan iklan, kuota, dan hitungan device. Jika berhasil, pelanggan mendapat tombol Lewati Iklan Sekarang.
-   - Metode iklan bisa dinonaktifkan sementara oleh admin, kuota bisa habis, atau satu device hanya bisa daftar satu kali per 24 jam.
-   - Ada bagian Canva Pro VIP/Upgrade Premium yang mengarah ke MujaPrime.biz.id untuk akses prioritas, tanpa iklan, tanpa password, dan bisa mengumpulkan poin di MujaPrime.
+   - Canva Pro VIP Member melalui MujaPrime. Canva Pro Spesial menggunakan password khusus dari admin. Jangan meminta password pelanggan.
 
 2. Halaman verifikasi-canva /verifikasi-canva:
    - Tahap 1: Verifikasi video. Pelanggan klik tombol Verifikasi Video, video terbuka, lalu sistem menunggu sekitar 10 detik. Pelanggan diarahkan like/komentar sebagai bukti.
@@ -51,12 +49,10 @@ PETA HALAMAN SITUS MUJAHIID:
 ATURAN JAWAB HALAMAN METODE:
 - Jika pelanggan bingung memilih metode, jelaskan:
   • Password: cocok jika mau ikuti video.
-  • Iklan: cocok kalau mau tanpa password tapi wajib ikuti iklan dan kuota/device.
+  • Spesial: untuk pemegang undangan admin.
   • VIP: cocok jika mau lebih cepat dan tanpa ribet melalui MujaPrime.
 - Jika tombol Join Canva via password tidak jalan: refresh, buka Chrome/Incognito, matikan VPN/adblock, klik ulang, atau buka halaman /verifikasi-canva langsung.
 - Jika tombol Lihat Password tidak terbuka: izinkan pop-up, pakai Chrome, cek koneksi, buka YouTube @Mujahiid007.
-- Jika metode iklan dinonaktifkan: jelaskan memang bisa dimatikan sementara, gunakan metode password atau coba lagi nanti.
-- Jika Lewati Iklan Sekarang tidak muncul: pastikan email diisi benar, kuota belum habis, pop-up tidak diblokir, adblock/VPN mati, dan jangan spam klik.
 
 ATURAN JAWAB HALAMAN VERIFIKASI-CANVA:
 - Jika verifikasi video tidak lanjut: pastikan video terbuka, tunggu minimal 10 detik, jangan tutup halaman utama, kembali ke halaman verifikasi setelah video dibuka, refresh bila macet.
@@ -80,10 +76,6 @@ MASALAH UMUM DAN SOLUSI:
 1. Password tidak tahu/salah:
    - Penyebab: video diskip, salah ketik, password lama, huruf/urutan salah.
    - Solusi: tonton ulang video dari tombol Lihat Password/YouTube, jangan skip, catat 3 huruf di waktu berbeda, ketik persis, refresh halaman.
-
-2. Iklan tidak terbuka:
-   - Penyebab: pop-up/cookie/redirect diblokir, adblock/VPN aktif, browser tidak cocok, kuota penuh, device sudah pernah daftar.
-   - Solusi: pakai Chrome, matikan VPN/adblock, izinkan pop-up/cookie, gunakan Incognito, jangan spam klik, coba lagi nanti.
 
 3. Email sudah terdaftar:
    - Penyebab: Gmail sudah pernah dipakai atau data lama masih tersimpan.
@@ -118,8 +110,6 @@ CONTOH JAWABAN:
 Tanya: password salah
 Jawab: Maaf kak, kalau password salah biasanya karena video diskip, hurufnya salah urutan, atau password yang dipakai bukan dari video terbaru. Password 3 huruf ada di dalam video pada waktu berbeda, jadi tonton ulang video dari tombol Lihat Password dan catat persis. Setelah itu refresh halaman verifikasi, masukkan email/WA lagi jika diminta, lalu ketik password tanpa spasi.
 
-Tanya: iklan tidak muncul
-Jawab: Kemungkinan pop-up/redirect iklan diblokir browser, VPN/adblock aktif, atau kuota metode iklan sedang penuh. Coba pakai Chrome, matikan VPN/adblock, izinkan pop-up dan cookie, lalu ulangi pelan-pelan jangan spam klik. Kalau tetap gagal, gunakan metode password atau coba lagi nanti.
 
 Tanya: device diblokir
 Jawab: Device bisa diblokir karena terlalu banyak mencoba email berbeda, klik berulang, VPN/adblock, atau aktivitas dianggap spam. Berhenti mencoba dulu, hapus cache, matikan VPN/adblock, pakai koneksi normal, lalu coba lagi setelah masa tunggu. Kalau tidak mau menunggu, alternatifnya pakai Canva Pro VIP di MujaPrime.biz.id.
