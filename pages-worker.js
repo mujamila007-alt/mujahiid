@@ -1,3 +1,4 @@
+import {special} from './api/special.js'
 import storage from './api/supabase-storage.js'
 const pages=['admin-blk','admin-metode-iklan','admin-verifikasi','blk','metode','verifikasi-canva']
 const json=(status,error)=>Response.json({error:{message:error}},{status})
@@ -12,11 +13,7 @@ async function backend(req,env,path){
  }
  if(!req.headers.get('content-type')?.includes('application/json'))return json(415,'JSON')
  const body=await req.json()
- if(path==='/api/special'){
-  if(!env.SPECIAL_PASSWORD||!/^https:\/\/www\.canva\.com\/brand\/join\?/.test(env.CANVA_INVITE_URL||''))return json(503,'Belum tersedia')
-  if(body.password!==env.SPECIAL_PASSWORD)return json(403,'Password salah')
-  return Response.json({url:env.CANVA_INVITE_URL},{headers:{'Cache-Control':'no-store'}})
- }
+ if(path==='/api/special'||path==='/api/special/admin')return special(req,env.SPECIAL_DB,body,path.endsWith('/admin'))
  if(path!=='/api/chat')return json(404,'API')
  if(!env.GROQ_API_KEY)return json(503,'AI belum dikonfigurasi')
  const messages=body.messages
@@ -32,6 +29,7 @@ export default {async fetch(req,env){
  if(p==='/'||p==='/index.html')p='/metode/index.html'
  if(pages.includes(p.slice(1).replace(/\/$/,'')))p=p.replace(/\/$/,'')+'/index.html'
  const ext=p.split('.').pop()
+ if(p==="/admin-verifikasi/index.html")return env.ASSETS.fetch(req)
  if((pages.some(x=>p==='/'+x+'/index.html')||['/index.html','/theme.css','/theme.js','/ai-web-config.js','/muja-ai.js','/admin-blk/supabase-config.js','/muja-ai-chat.html','/muja-ai-config.html','/muja-translate.html','/muja-visitor-counter.html'].includes(p))){
   try{
    const source=await fetch('https://raw.githubusercontent.com/mujamila007-alt/mujahiid/main'+p+'?release=a7f1f76',{cf:{cacheEverything:true,cacheTtl:60}})

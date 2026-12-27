@@ -810,6 +810,41 @@ svg[viewBox] {
         <button id="logoutBtn" class="btn-action btn-danger"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M21 3v18h-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Keluar</button>
       </div>
     </header>
+    <section class="control-panel" id="special-settings">
+      <h2 class="panel-title">Password Akses Spesial</h2>
+      <p>Hanya untuk Canva Pro Spesial. Password verifikasi biasa tetap sama.</p>
+      <form id="special-admin" style="display:grid;gap:14px;margin-top:16px">
+        <div class="input-group"><label for="special-admin-key">Kunci admin khusus</label>
+          <input id="special-admin-key" type="password" autocomplete="off" required></div>
+        <div class="input-group"><label for="special-new">Password spesial baru</label>
+          <input id="special-new" type="password" minlength="8" maxlength="256" placeholder="Minimal 8 karakter" autocomplete="new-password" required></div>
+        <div class="input-group"><label for="special-repeat">Ulangi password spesial</label>
+          <input id="special-repeat" type="password" autocomplete="new-password" required></div>
+        <div class="input-group"><label for="special-link">Tautan undangan Canva Spesial</label>
+          <input id="special-link" type="password" autocomplete="off" placeholder="https://www.canva.com/brand/join…">
+          <small>Isi saat aktivasi pertama. Kosongkan untuk mempertahankan tautan yang sudah tersimpan.</small></div>
+        <button class="btn-action btn-success" type="submit">Simpan Password Spesial</button>
+        <output role="status" aria-live="polite"></output>
+      </form>
+    </section>
+    <script>
+      document.querySelector('#special-admin').addEventListener('submit',async event=>{
+        event.preventDefault()
+        const form=event.currentTarget, status=form.querySelector('output'), button=form.querySelector('button')
+        const value=id=>document.getElementById('special-'+id).value
+        if(value('new')!==value('repeat')){status.textContent='Kedua password belum sama.';return}
+        button.disabled=true
+        status.textContent='Menyimpan…'
+        try{
+          const response=await fetch('/api/special/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminKey:value('admin-key'),password:value('new'),invite:value('link').trim()})})
+          const data=await response.json()
+          status.textContent=data.message||'Gagal menyimpan. Coba lagi.'
+          if(response.ok)form.reset()
+        }catch{status.textContent='Koneksi gagal. Coba lagi.'}
+        finally{button.disabled=false}
+      })
+    </script>
+
 
     <section class="control-panel">
       <div class="panel-title"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1A2 2 0 1 1 4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.4 7A2 2 0 1 1 7.2 4.2l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 1 1 20 7.2l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4.7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> Konfigurasi Utama</div>
