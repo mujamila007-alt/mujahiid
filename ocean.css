@@ -87,8 +87,16 @@ body.ocean .muja-main-grid .quota-info *{color:white!important}
 .two{height:23px;width:23px;left:72%;bottom:8%}.three{left:80%;width:12px;height:12px}
 .shore{padding-top:16px}
 .ocean .section-heading{margin-bottom:14px}
-.ocean .muja-methods,.ocean .muja-main-grid,.ocean .muja-vip-grid{grid-template-columns:minmax(0,1fr)}
-.ocean .muja-method .muja-actions{grid-template-columns:1fr 1fr;gap:8px}
+.ocean .muja-main-grid,.ocean .muja-vip-grid{grid-template-columns:minmax(0,1fr)}
+.ocean .muja-methods{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.ocean .shore .muja-method{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:start;padding:clamp(10px,3vw,18px);gap:12px;border-radius:18px}
+.ocean .muja-method-top .muja-icon{width:44px;height:44px}
+.ocean .muja-method-top .muja-icon svg{width:26px;height:26px}
+body.ocean .shore .muja-method-title{font-size:clamp(16px,4.3vw,20px);min-height:2.5em;text-wrap:balance}
+body.ocean .shore .muja-method-desc{font-size:13px;line-height:1.5}
+.ocean .muja-method .muja-actions{grid-template-columns:minmax(0,1fr);gap:8px}
+body.ocean .muja-method .muja-actions .muja-btn{width:100%;gap:5px;white-space:normal;text-align:center}
+@media(max-width:365px){.ocean .muja-method .muja-btn svg{display:none}}
 body.ocean .shore .muja-btn{padding:10px 6px;font-size:12px}
 body.ocean .shore :is(p,.muja-method-desc){font-size:14px}
 body.ocean .shore :is(.muja-vip,.muja-community){margin-top:14px}
