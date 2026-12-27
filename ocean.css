@@ -8,9 +8,6 @@ body.ocean:before,body.ocean:after{display:none}
 .sea a{text-decoration:none;color:white!important}
 .wordmark{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:-.9px;margin-right:auto}
 .wordmark svg{background:white;color:#2446bc;border-radius:50%;width:38px;height:38px;padding:6px;stroke-width:2.8}
-.sea-links{display:flex;gap:28px}
-.sea-links a{font-size:14px;font-weight:600;padding:9px 0;border-bottom:2px solid transparent}
-.sea-links a:hover,.sea-links a[aria-current]{border-color:#87fffc}
 .ocean .sea .muja-top-actions{display:flex;gap:9px;margin:0}
 body.ocean .sea :is(.muja-theme-toggle,.muja-lang-toggle){color:white!important;border:1px solid #ffffff85!important;box-shadow:none!important;border-radius:30px!important;background:#08449730!important;height:40px;min-height:0}
 body.ocean .sea .muja-lang-toggle *{color:white!important}
@@ -62,7 +59,7 @@ body.ocean .muja-main-grid .quota-info *{color:white!important}
 .ocean .muja-main-grid .muja-step-info{color:var(--accent)}
 @media(max-width:880px){
 .sea-nav,.sea-content,.shore{width:92%}
-.sea-nav{gap:18px}.sea-links{gap:16px}
+.sea-nav{gap:18px}
 .ocean .shore :is(.muja-method,.muja-card,.muja-vip,.muja-community){padding:18px}
 .ocean .shore .muja-method{grid-template-columns:55px 1fr;gap:14px}
 .ocean .muja-method-top .muja-icon{width:55px;height:60px;border-radius:13px}
@@ -73,8 +70,6 @@ body.ocean .muja-main-grid .quota-info *{color:white!important}
 .sea{padding-bottom:69px}
 .sea-nav{padding-top:15px;flex-wrap:wrap;gap:12px}
 .wordmark{font-size:19px;gap:7px}.wordmark svg{width:32px;height:32px}
-.sea-links{order:3;justify-content:center;width:100%;gap:30px}
-.sea-links a{font-size:13px;padding:4px 0}
 .sea-content{grid-template-columns:1fr;gap:0;text-align:center;padding:0}
 .student{width:min(63vw,245px)}
 .intro{padding:0}
@@ -121,7 +116,6 @@ body.ocean .shore :is(.muja-methods,.muja-main-grid){padding:0}
 body.ocean #mujaAiFab{min-height:42px;font-size:12px}
 .ocean .shore .muja-method{align-items:center}
 }
-.sea-links a,.ocean .intro p,.jump a{text-shadow:0 1px 5px #07378788}
 @media(max-width:680px){
 .ocean .intro p{max-width:85%}
 .ocean .tides path:nth-of-type(3),.ocean .tides path:nth-of-type(4),.ocean .tides path:nth-of-type(5),.ocean .tides path:nth-of-type(6){transform:translateY(58px)}
@@ -131,3 +125,14 @@ body.ocean #mujaAiFab span{display:none}
 .ocean #normalQuotaInfo :is(.quota-text,.quota-number){margin:0;white-space:nowrap;font-size:13px}
 .ocean .shore #verificationTitle{font-size:clamp(18px,1.7vw,24px);margin:12px 0}
 .ocean .shore #verificationDescription{margin-bottom:16px}
+.verify-sea .sea-content{grid-template-columns:1fr;text-align:center;padding:25px 0 15px}
+.verify-sea .intro p{margin-inline:auto;max-width:min(610px,94%)}
+.verify-sea .jump{justify-content:center}
+.verify-sea .orb.one{width:32px;height:32px;left:30%}
+.verify-sea .orb.two{width:24px;height:24px;left:78%}
+.verify-sea .orb.three{display:none}
+@media(max-width:680px){
+ .verify-sea .sea-content{padding:25px 0 0}
+ .verify-sea{padding-bottom:80px}
+ .verify-sea .intro p{max-width:86%}
+}
