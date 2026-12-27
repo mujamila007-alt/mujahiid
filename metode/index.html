@@ -1606,17 +1606,25 @@
         <div class="muja-vip-grid">
           <div>
             <h2 id="special-title">Canva Pro Spesial</h2>
-            <p>Masukkan password khusus dari admin untuk membuka undangan Canva Pro.</p>
+            <p>Akses ini khusus untuk pemegang undangan dari admin.</p>
           </div>
-          <form id="special" style="display:grid;gap:10px;min-width:0;position:relative;z-index:1">
+          <button id="open-special" type="button" class="muja-btn muja-btn-gold" aria-controls="special" style="position:relative;z-index:1">Buka Akses Spesial</button>
+          <form id="special" hidden style="display:none;gap:10px;min-width:0;position:relative;z-index:1">
             <label for="special-key">Password spesial</label>
             <input id="special-key" type="password" required maxlength="256" autocomplete="off" placeholder="Masukkan password" style="width:100%;min-width:0;padding:14px;border:1px solid #9998;border-radius:14px;background:#8881;color:inherit;font-size:16px">
-            <button class="muja-btn muja-btn-gold" type="submit">Buka Akses Spesial</button>
+            <button class="muja-btn muja-btn-gold" type="submit">Verifikasi Password</button>
             <span role="status" aria-live="polite"></span>
           </form>
         </div>
       </section>
       <script>
+        document.querySelector('#open-special').addEventListener('click',event=>{
+          event.currentTarget.style.display='none';
+          const form=document.querySelector('#special');
+          form.hidden=false;
+          form.style.display='grid';
+          document.querySelector('#special-key').focus();
+        });
         document.querySelector('#special').addEventListener('submit',async event=>{
           event.preventDefault();
           const form=event.currentTarget, button=form.querySelector('button'), status=form.querySelector('[role=status]');
