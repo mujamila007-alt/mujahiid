@@ -29,7 +29,7 @@ export default {async fetch(req,env){
   try{return await backend(req,env,p)}catch{return json(400,'Permintaan gagal')}
  }
  if(!['GET','HEAD'].includes(req.method))return json(405,'Method')
- if(p==='/')p='/index.html'
+ if(p==='/'||p==='/index.html')p='/metode/index.html'
  if(pages.includes(p.slice(1).replace(/\/$/,'')))p=p.replace(/\/$/,'')+'/index.html'
  const ext=p.split('.').pop()
  if((pages.some(x=>p==='/'+x+'/index.html')||['/index.html','/theme.css','/theme.js','/ai-web-config.js','/muja-ai.js','/admin-blk/supabase-config.js','/muja-ai-chat.html','/muja-ai-config.html','/muja-translate.html','/muja-visitor-counter.html'].includes(p))){
