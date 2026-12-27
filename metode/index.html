@@ -19,7 +19,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {getFirestore,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
    // =============== KONFIGURASI FIREBASE ===============
     const firebaseConfig = {
         apiKey: "AIzaSyAcN0uaLfWmxp3ZBbWIomPXHenx3gjr5-w",
@@ -34,47 +34,24 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const adminConfigRef = doc(db, "admin_config", "settings");
-    const DEFAULT_YOUTUBE_VERIFIKASI_LINK = "https://youtu.be/jjqptkhjkx4";
-    let youtubeVerifikasiLink = DEFAULT_YOUTUBE_VERIFIKASI_LINK;
-
-    function normalizeYoutubeVerifikasiLink(link) {
-      const value = typeof link === 'string' ? link.trim() : '';
-      if (!value) return DEFAULT_YOUTUBE_VERIFIKASI_LINK;
-
+    const passwordVideo = document.querySelector('[data-password-video]');
+    const passwordStatus = document.getElementById('password-video-status');
+    function setPasswordVideo(settings, unavailable='Link video password belum diatur oleh admin.') {
+      passwordVideo.removeAttribute('href');
+      passwordVideo.setAttribute('aria-disabled','true');
+      passwordStatus.textContent=unavailable;
       try {
-        const url = new URL(value, window.location.origin);
-        if (!['http:', 'https:'].includes(url.protocol)) return DEFAULT_YOUTUBE_VERIFIKASI_LINK;
-        return url.href;
-      } catch (error) {
-        return DEFAULT_YOUTUBE_VERIFIKASI_LINK;
-      }
+        const url=new URL(settings?.passwordLink?.trim());
+        if(!['https:','http:'].includes(url.protocol))return;
+        passwordVideo.href=url.href;
+        passwordVideo.removeAttribute('aria-disabled');
+        passwordStatus.textContent='';
+      } catch {}
     }
-
-    function applyYoutubeVerifikasiLink(link) {
-      youtubeVerifikasiLink = normalizeYoutubeVerifikasiLink(link);
-      document.querySelectorAll('[data-youtube-verifikasi-link]').forEach(anchor => {
-        anchor.href = youtubeVerifikasiLink;
-        anchor.target = '_blank';
-        anchor.rel = 'noopener';
-      });
-    }
-
-    async function syncYoutubeVerifikasiFromAdmin() {
-      try {
-        const snap = await getDoc(adminConfigRef);
-        if (snap.exists()) {
-          applyYoutubeVerifikasiLink(snap.data().youtubeLink);
-        } else {
-          applyYoutubeVerifikasiLink(DEFAULT_YOUTUBE_VERIFIKASI_LINK);
-        }
-      } catch (error) {
-        console.warn('Gagal memuat Link YouTube Verifikasi dari admin-verifikasi:', error);
-        applyYoutubeVerifikasiLink(DEFAULT_YOUTUBE_VERIFIKASI_LINK);
-      }
-    }
-
-      applyYoutubeVerifikasiLink(DEFAULT_YOUTUBE_VERIFIKASI_LINK);
-      syncYoutubeVerifikasiFromAdmin();
+    setPasswordVideo(null,'Memuat link video password…');
+    onSnapshot(adminConfigRef,snap=>{
+      setPasswordVideo(snap.exists()?snap.data():null);
+    },()=>setPasswordVideo(null,'Video password gagal dimuat. Silakan muat ulang halaman.'));
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com?v=20260808b">
@@ -1462,7 +1439,7 @@
     }
   </style>
 <link rel="stylesheet" href="/ocean.css?v=3">
-</head>
+<style>#password-video-status:empty{display:none}[data-password-video][aria-disabled]{opacity:.65;cursor:wait}</style></head>
 
 <body class="ocean">
 <main id="top">
@@ -1482,6 +1459,7 @@
   </svg>
   <nav class="sea-nav">
    <a class="wordmark" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7a2 2 0 0 1 3-2l6 7 6-7a2 2 0 0 1 3 2v11M7 17l5 4 5-4"/></svg>Mujahiid</a>
+            <small id="password-video-status" role="status" style="grid-column:1/-1;font-size:12px;color:var(--copy)"></small>
    <div class="muja-top-actions"><button
     id="mujaThemeToggle"
     class="muja-theme-toggle"
@@ -1535,7 +1513,7 @@
               <svg class="muja-btn-svg" viewBox="0 0 24 24" fill="none"><path d="M13 4c3.6.45 6.05 2.9 7 7-3.15 1.05-5.65 3.35-7.5 6.5L9 14l-2.5-2.5C9.65 9.65 11.95 7.15 13 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 16l-3 3M15 9h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
               Join Canva
             </a>
-            <a href="https://youtu.be/jjqptkhjkx4" class="muja-btn muja-btn-ghost" data-youtube-verifikasi-link target="_blank" rel="noopener">
+            <a class="muja-btn muja-btn-ghost" data-password-video aria-disabled="true" target="_blank" rel="noopener">
               <svg class="muja-btn-svg" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>
               Lihat Password
             </a>
