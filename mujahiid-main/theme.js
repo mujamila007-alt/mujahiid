@@ -1217,12 +1217,11 @@
     const controller = window.AbortController ? new AbortController() : null;
     const timeout = controller ? window.setTimeout(() => controller.abort(), 22000) : null;
     try {
-      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      const response = await fetch("/api/chat", {
         method: "POST",
         mode: "cors",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": "Bearer " + cfg.apiKey
         },
         body: JSON.stringify({
           model,
@@ -1251,7 +1250,6 @@
 
   async function mujaAskGroqDirect(message, lang) {
     const cfg = getAiWebConfig();
-    if (!isUsableGroqKey(cfg.apiKey)) throw new Error("API key Groq belum ada di ai-web-config.js");
 
     const languageName = getMujaLanguageName(lang);
     const systemPrompt = cfg.pengetahuan || `Kamu adalah AI customer service situs Mujahiid. Situs ini khusus Canva Pro Gratis, bukan MujaPrime berbayar. Jawab singkat, ramah, akurat, dan sesuai pertanyaan pelanggan.`;

@@ -24,9 +24,9 @@
     input.value=''; add(q,'usr'); add('Sedang menjawab...','bot');
     const loading=msg.lastChild;
     try{
-      const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{
+      const r=await fetch('/api/chat',{
         method:'POST',
-        headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.apiKey},
+        headers:{'Content-Type':'application/json'},
         body:JSON.stringify({model:cfg.model,messages:[{role:'system',content:cfg.pengetahuan},{role:'user',content:q}],temperature:0.4})
       });
       const data=await r.json();

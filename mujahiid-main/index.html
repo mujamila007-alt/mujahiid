@@ -1081,13 +1081,14 @@
 
       const form = document.getElementById('specialAccessForm');
       const errorBox = document.getElementById('specialAccessError');
-      form?.addEventListener('submit', event => {
+      form?.addEventListener('submit', async event => {
         event.preventDefault();
         const password = input?.value || '';
-        if (password === 'mujahiid') {
-          window.location.href = 'https://www.canva.com/brand/join?token=rnbAWR5nWyH3d2Ow554o8Q&referrer=team-invite';
-          return;
-        }
+        try {
+          const r = await fetch('/api/special',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
+          if(r.ok){location.assign((await r.json()).url);return}
+          errorBox.textContent=r.status===403?'Password salah.':'Akses khusus belum tersedia.';
+        } catch { errorBox.textContent='Koneksi gagal.'; }
         if (errorBox) errorBox.hidden = false;
         input?.focus();
       });
