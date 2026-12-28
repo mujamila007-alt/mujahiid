@@ -1438,7 +1438,7 @@
       }
     }
   </style>
-<link rel="stylesheet" href="/ocean.css?v=4">
+<link rel="stylesheet" href="/ocean.css?v=5">
 <style>#password-video-status:empty{display:none}[data-password-video][aria-disabled]{opacity:.65;cursor:wait}</style></head>
 
 <body class="ocean">
@@ -1479,7 +1479,42 @@
   </button></div>
   </nav>
   <div class="sea-content">
-   <img class="student" src="/pelajar.webp" alt="" fetchpriority="high">
+   <div class="student" aria-hidden="true">
+    <div class="planet"></div>
+    <div class="halo"></div>
+    <div class="trail trail-a"></div><div class="trail trail-b"></div>
+    <div class="portrait"><img src="/pelajar-orbit.webp" alt="" fetchpriority="high"></div>
+    <div class="trail trail-front"></div>
+    <div class="wheel">
+     <div class="sat" style="--a:-132deg"><div class="upright">
+      <svg viewBox="0 0 64 64" style="rotate:-16deg">
+       <defs>
+        <linearGradient id="pearl" x2=".66" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#ecf1ff"/><stop offset="1" stop-color="#a0bce3"/></linearGradient>
+        <linearGradient id="mint" x2=".7" y2="1"><stop stop-color="#5cfff5"/><stop offset="1" stop-color="#008998"/></linearGradient>
+        <linearGradient id="rose" x2=".38" y2="1"><stop stop-color="#ffdfdd"/><stop offset=".34" stop-color="#ff8890"/><stop offset="1" stop-color="#e92a56"/></linearGradient>
+       </defs>
+       <rect x="4" y="6" width="56" height="56" rx="13" fill="#87acd4"/>
+       <rect x="4" y="2" width="56" height="56" rx="13" fill="url(#pearl)" stroke="white"/>
+       <circle cx="43" cy="17" r="6" fill="#ffbd31"/>
+       <path d="M12 43L23 22Q26 18 29 23L36 35 41 30Q44 27 47 32L53 43Q55 48 50 48H15Q10 48 12 43" fill="url(#mint)"/>
+      </svg>
+     </div></div>
+     <div class="sat" style="--a:-50deg"><div class="upright">
+      <svg viewBox="0 0 64 64" style="rotate:32deg"><path d="M14 45L9 29 32 1 55 29 50 45Z" fill="url(#pearl)" stroke="white"/><path d="M32 2V27" stroke="#5771a6" stroke-width="2"/><circle cx="32" cy="28" r="5" fill="#1854b2"/><rect x="12" y="43" width="40" height="15" rx="5" fill="url(#mint)"/></svg>
+     </div></div>
+     <div class="sat" style="--a:10deg"><div class="upright">
+      <svg class="cog" viewBox="0 0 64 64"><path fill="url(#pearl)" stroke="white" stroke-linejoin="round" stroke-width="2" d="M27 3h10l2 7 5 2 7-3 6 7-3 7 2 4 6 2v9l-7 2-2 5 3 6-7 6-7-3-4 2-2 6H26l-2-7-5-2-6 3-6-7 3-6-2-5-6-2v-9l7-2 2-5-3-6 7-6 6 3 5-2z"/><circle cx="32" cy="32" r="14" fill="#116f91"/><circle cx="33" cy="34" r="11" fill="url(#mint)"/></svg>
+     </div></div>
+     <div class="sat" style="--a:70deg"><div class="upright">
+      <svg viewBox="0 0 64 64"><path d="M6 4L57 29 38 36 53 52 42 61 28 43 17 57Z" fill="url(#pearl)" stroke="#18d5cb" stroke-width="4" stroke-linejoin="round"/></svg>
+     </div></div>
+     <div class="sat" style="--a:148deg"><div class="upright">
+      <svg viewBox="0 0 64 64" style="rotate:-8deg"><path d="M32 57C25 50 3 37 3 22 3 5 23 1 32 15 42 1 61 5 61 22 61 37 40 51 32 57" fill="url(#rose)" stroke="#ffabb6"/><path d="M10 21Q12 12 19 13" fill="none" stroke="#fff9" stroke-width="4" stroke-linecap="round"/></svg>
+     </div></div>
+    </div>
+    <div class="pearls"><i></i><i></i><i></i></div>
+   </div>
+
    <div class="intro"><h1>Akses Canva Pro</h1><p>Pilih akses gratis dengan password, layanan VIP, atau undangan spesial dari admin.</p><div class="jump"><a href="#gratis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7a5 5 0 1 0-9 3L3 19v3h4v-3h3v-3l5-5a5 5 0 0 0 6-4ZM17 6h.1"/></svg><span>Password</span></a><a href="#member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 4-8 4 8 5-5-2 12H5zM6 21h12"/></svg><span>VIP Member</span></a><a href="#spesial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg><span>Spesial</span></a></div></div>
   </div>
   <i class="orb one"></i><i class="orb two"></i><i class="orb three"></i>
