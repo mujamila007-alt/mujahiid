@@ -36,7 +36,7 @@ export default {async fetch(req,env){
    if(source.ok){
     const text=await source.text()
     if(p==="/metode/index.html" && text.includes('data-youtube-verifikasi-link')) return env.ASSETS.fetch(req);
-    if(['/metode/index.html','/verifikasi-canva/index.html'].includes(p) && !text.includes('/ocean.css?v=3')) return env.ASSETS.fetch(req)
+    if(['/metode/index.html','/verifikasi-canva/index.html'].includes(p) && !text.includes('/ocean.css?v=4')) return env.ASSETS.fetch(req)
     if(p==="/metode/index.html" && text.includes('<form id="special" style="display:grid;')) return env.ASSETS.fetch(req)
     if(!/gsk_[a-z0-9]{20}|canva\.com\/brand\/join\?token=|sb_secret_|-----BEGIN .*PRIVATE KEY/i.test(text))
      return new Response(text,{headers:{'Content-Type':({html:'text/html',css:'text/css',js:'application/javascript'})[ext]+'; charset=utf-8','Cache-Control':'public,max-age=60','X-Muja-Source':'github'}})

@@ -136,3 +136,71 @@ body.ocean #mujaAiFab span{display:none}
  .verify-sea{padding-bottom:80px}
  .verify-sea .intro p{max-width:86%}
 }
+
+/* Gerakan dekoratif tidak menggeser area klik. */
+@keyframes seaDrift {
+  0%,100% {transform:translate3d(0,0,0)}
+  26% {transform:translate3d(var(--sway),calc(var(--rise) * -.45),0)}
+  52% {transform:translate3d(0,calc(-1 * var(--rise)),0)}
+  79% {transform:translate3d(calc(-1 * var(--sway)),calc(var(--rise) * -.4),0)}
+}
+@keyframes seaSwell {to{scale:1.055 .94}}
+@keyframes seaGlint {0%,100%{opacity:.28;scale:.72}50%{opacity:.9;scale:1.12}}
+@keyframes seaEnter {from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes seaLift {50%{translate:0 -4px}}
+@keyframes seaShine {from{translate:-160% 0}to{translate:160% 0}}
+@media (prefers-reduced-motion:no-preference){
+  .ocean .orb,.ocean .student{
+    --sway:clamp(5px,1vw,14px);
+    --rise:clamp(14px,2.5vw,32px);
+    animation:seaDrift 6.4s ease-in-out infinite;
+  }
+  .ocean .orb.two{animation:seaDrift 5.2s -2s ease-in-out infinite reverse}
+  .ocean .orb.three{--rise:17px;animation:seaDrift 4.2s -1s ease-in-out infinite}
+  .ocean .student{--sway:4px;--rise:12px;animation-duration:6s}
+  .ocean .orb::after{
+    content:"";position:absolute;inset:12% 55% 68% 19%;border-radius:50%;
+    background:radial-gradient(ellipse,#fff9,transparent 72%);
+    animation:seaGlint 3.2s ease-in-out infinite;
+  }
+  .ocean .sea:not(.verify-sea)::before,.ocean .sea:not(.verify-sea)::after{
+    content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:50%;
+    width:clamp(12px,2vw,28px);aspect-ratio:1;top:25%;left:46%;
+    background:radial-gradient(circle at 28% 20%,#dcffff,#53eef5 20%,#009be5 58%,#344aca);
+    box-shadow:0 0 15px #59fff96b;--rise:36px;--sway:9px;
+    animation:seaDrift 7.4s -3s ease-in-out infinite;
+  }
+  .ocean .sea:not(.verify-sea)::after{top:71%;left:93%;width:16px;animation-duration:5.8s;animation-direction:reverse}
+  .ocean .tides path{transform-origin:50% 100%;animation:seaSwell 7s ease-in-out infinite alternate}
+  .ocean .tides path:nth-child(even){animation-delay:-5s;animation-duration:9s}
+  .ocean .tides path:nth-of-type(-n+2){transform-origin:100% 0}
+  .ocean .tides path:last-child{animation-duration:5.6s}
+  .ocean .intro h1,.ocean .intro p,.ocean .jump a{animation:seaEnter .55s ease-out backwards}
+  .ocean .intro p{animation-delay:.09s}
+  .ocean .jump a{animation-delay:.16s}
+  .ocean .jump a:nth-child(2){animation-delay:.24s}
+  .ocean .jump a:nth-child(3){animation-delay:.32s}
+  .ocean .jump svg{animation:seaLift 3.6s ease-in-out infinite}
+  .ocean .jump a:nth-child(2) svg{animation-delay:-1.2s}
+  .ocean .jump a:nth-child(3) svg{animation-delay:-2.4s}
+  .ocean .muja-method{animation-fill-mode:backwards;transition:transform .28s ease}
+  .ocean .muja-icon,.ocean .muja-btn,.ocean .verify-btn{transition:scale .22s,rotate .3s,transform .22s}
+  .ocean .muja-method:is(:hover,:focus-within) .muja-icon{rotate:-7deg;scale:1.07}
+  .ocean .shore :is(.muja-btn,.verify-btn):active{scale:.95}
+  .ocean .shore :is(.muja-btn-blue,.muja-btn-gold,.verify-btn){position:relative;overflow:hidden}
+  .ocean .shore :is(.muja-btn-blue,.muja-btn-gold,.verify-btn):is(:hover,:focus-visible)::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(110deg,transparent 32%,#ffffff52 50%,transparent 68%);
+    animation:seaShine .7s ease-out both;
+  }
+  @media(max-width:680px){
+    .ocean .sea:not(.verify-sea)::before{left:9%;top:29%}
+    .ocean .sea:not(.verify-sea)::after{left:89%;top:40%}
+    .ocean .student{--rise:7px;--sway:2px}
+    .ocean .orb{--rise:11px;--sway:4px}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .ocean .sea *,.ocean .shore *{animation:none!important;transition:none!important}
+  .ocean .muja-method:hover,.ocean .jump a:hover svg{transform:none}
+}
