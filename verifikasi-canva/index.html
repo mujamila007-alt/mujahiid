@@ -1975,7 +1975,7 @@ Canva Unlock • Verifikasi Email dan Password
   let db;
   const COLLECTION_USERS="canva_peserta_email",COLLECTION_BLOCKED="email_blocked",ACTIVATIONS_COLLECTION="user_activations",DEVICE_COLLECTION="device_fingerprints",DEVICE_BLOCKED_COLLECTION="device_blocked";
   const BLOKIR_HARI=5,DEVICE_BLOCK_DAYS=30;
-  let MAX_USERS=100,REQUIRED_PASSWORD="GBG",CANVA_LINK="https://www.canva.com/",VERIFICATION_LINK="https://youtube.com/shorts/nleNUMqCwhc",PASSWORD_LINK="https://youtube.com/shorts/xvO7-WyBJ-k?si=BmnKiS0u7Ef1_dXr",VERIFICATION_METHOD="youtube_like_comment",VERIFICATION_IMAGE="",WA_GROUP="https://chat.whatsapp.com/JsDrkBB1g1iIelyQU1PVcz",TG_GROUP="https://t.me/yourgroup",TUTORIAL_LINK="https://youtube.com/shorts/xvO7-WyBJ-k?si=BmnKiS0u7Ef1_dXr";
+  let MAX_USERS=100,REQUIRED_PASSWORD="GBG",CANVA_LINK="https://www.canva.com/",VERIFICATION_LINK="https://youtube.com/shorts/nleNUMqCwhc",PASSWORD_LINK="https://youtube.com/shorts/xvO7-WyBJ-k?si=BmnKiS0u7Ef1_dXr",VERIFICATION_METHOD="youtube_like_comment",VERIFICATION_IMAGE="",WA_GROUP="/grup-whatsapp",TG_GROUP="https://t.me/yourgroup",TUTORIAL_LINK="https://youtube.com/shorts/xvO7-WyBJ-k?si=BmnKiS0u7Ef1_dXr";
   let VERIFICATION_HERO_TEXT='Selesaikan verifikasi video YouTube, masukkan email Gmail, lalu konfirmasi password untuk membuka akses Canva Pro.',VERIFICATION_CARD_TITLE='YouTube Check',VERIFICATION_CARD_SUBTITLE='Like & komentar',VERIFICATION_TITLE='Verifikasi Video YouTube',VERIFICATION_DESCRIPTION='Buka video YouTube, lalu lakukan like dan komentar sebagai bukti verifikasi.',VERIFICATION_REQUIRED_TEXT='Wajib like dan komentar video sebagai bukti verifikasi.',VERIFICATION_BUTTON_TEXT='Verifikasi Video',VERIFICATION_PROGRESS_TEXT='Verifikasi video YouTube',VERIFICATION_START_MESSAGE='Verifikasi video dimulai. Like dan komentar video sebagai bukti.',VERIFICATION_OPENED_MESSAGE='Video YouTube dibuka. Verifikasi berlangsung 10 detik.',VERIFICATION_WAITING_TEXT='Menunggu Like & Komentar',VERIFICATION_SUCCESS_MESSAGE='Verifikasi video berhasil. Sekarang masukkan email.',VERIFICATION_PASSWORD_HINT='Password ada di dalam video YouTube. Tiga huruf berada di waktu yang berbeda.',VERIFICATION_PASSWORD_BUTTON_TEXT='Lihat Password di Video';
   function hashString(str) {
     let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;
@@ -2195,7 +2195,6 @@ Canva Unlock • Verifikasi Email dan Password
         if(d.verificationPasswordButtonText)VERIFICATION_PASSWORD_BUTTON_TEXT=d.verificationPasswordButtonText;
         if(d.maxUsers)MAX_USERS=d.maxUsers;
         if(d.password)REQUIRED_PASSWORD=d.password;
-        if(d.waGroup)WA_GROUP=d.waGroup;
         if(d.tgGroup)TG_GROUP=d.tgGroup;
         if(d.tutorialLink)TUTORIAL_LINK=d.tutorialLink
       applyVerificationContent();

@@ -1,6 +1,6 @@
 const enc=new TextEncoder()
 const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')
-const sha=async s=>hex(await crypto.subtle.digest('SHA-256',enc.encode(s)))
+export const sha=async s=>hex(await crypto.subtle.digest('SHA-256',enc.encode(s)))
 async function derive(password,salt){
  const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits'])
  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:100000,hash:'SHA-256'},key,256))

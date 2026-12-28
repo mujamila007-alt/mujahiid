@@ -1298,7 +1298,7 @@
       wrap.appendChild(a);
     };
     if (flags.youtube) add("yt", "https://www.youtube.com/@Mujahiid007", "YouTube");
-    if (flags.group) add("group", "https://regionoure.blogspot.com/p/grup-mujahiid.html", "Grup");
+    if (flags.group) add("group", "/grup-whatsapp", "Grup");
     if (flags.prime) add("prime", "https://mujaprime.biz.id", "MujaPrime VIP");
     list.appendChild(wrap);
     list.scrollTop = list.scrollHeight;

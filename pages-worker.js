@@ -1,3 +1,4 @@
+import {community} from './api/community.js'
 import {special} from './api/special.js'
 import storage from './api/supabase-storage.js'
 const pages=['admin-blk','admin-metode-iklan','admin-verifikasi','blk','metode','verifikasi-canva']
@@ -22,6 +23,7 @@ async function backend(req,env,path){
 }
 export default {async fetch(req,env){
  let u=new URL(req.url),p=u.pathname
+ if(p==='/grup-whatsapp'||p==='/api/whatsapp')return community(req,env.SPECIAL_DB,p==='/grup-whatsapp')
  if(p.startsWith('/api/')){
   try{return await backend(req,env,p)}catch{return json(400,'Permintaan gagal')}
  }
@@ -35,6 +37,7 @@ export default {async fetch(req,env){
    const source=await fetch('https://raw.githubusercontent.com/mujamila007-alt/mujahiid/main'+p+'?release=a7f1f76',{cf:{cacheEverything:true,cacheTtl:60}})
    if(source.ok){
     const text=await source.text()
+    if(['/metode/index.html','/verifikasi-canva/index.html','/theme.js'].includes(p)&&!text.includes('/grup-whatsapp'))return env.ASSETS.fetch(req)
     if(p==="/metode/index.html" && text.includes('data-youtube-verifikasi-link')) return env.ASSETS.fetch(req);
     if((p==='/metode/index.html' && !text.includes('/ocean.css?v=5')) || (p==='/verifikasi-canva/index.html' && !text.includes('/ocean.css?v=4'))) return env.ASSETS.fetch(req)
     if(p==="/metode/index.html" && text.includes('<form id="special" style="display:grid;')) return env.ASSETS.fetch(req)
