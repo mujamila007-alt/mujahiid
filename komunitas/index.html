@@ -1,33 +1,101 @@
-<!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; form-action 'none'; base-uri 'none'">
-<title>Mujahiid · Komunitas Desain</title>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mujahiid · Ruang Desain</title>
 <link rel="stylesheet" href="/ocean.css?v=5">
 <style>
-*{box-sizing:border-box}main{width:min(94%,1050px);margin:auto;padding:32px 16px}
-header{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:bold}
-header span{background:white;color:#2045b8;border-radius:50%;padding:10px 13px}
-section{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:25px;margin:38px auto}
-img{width:100%;max-width:440px;justify-self:center}
-h1{font-size:clamp(38px,5vw,66px);letter-spacing:-.045em;line-height:1.04;margin:14px 0}
-p{font-size:18px;line-height:1.6;max-width:50ch}
-a{display:inline-block;color:#123587;background:#8df6ef;padding:17px 24px;border-radius:32px;text-decoration:none;font-weight:bold;margin:10px 0}
-a:hover{background:white}aside{background:white;color:#172e52;border-radius:24px;padding:24px 30px;box-shadow:0 12px 30px #00246a22}
-aside p{max-width:none;font-size:16px;margin:6px 0}
-@media(max-width:680px){section{grid-template-columns:1fr;margin:22px auto}img{grid-row:1;width:55%}.sea{padding-bottom:0}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}button{cursor:pointer}body{font-weight:500}
+.muja-theme-toggle{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+.muja-theme-toggle svg{width:22px;height:22px}
+[data-muja-theme=dark] .muja-moon-icon,[data-muja-theme=light] .muja-sun-icon{display:none}
+.muja-method,.muja-community{padding:clamp(14px,3vw,32px);border-radius:25px}
+.muja-btn{grid-column:1/-1;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:40px;padding:13px 8px;text-align:center;font-weight:700}
+.muja-community{text-align:center;margin-top:20px}.muja-community .muja-btn{max-width:310px;margin:20px auto 0}
+.muja-footer{text-align:center;padding-top:30px}
+@media(max-width:620px){.ocean .shore .muja-method{grid-template-columns:1fr;align-content:stretch;grid-template-rows:auto 1fr auto;gap:12px}.muja-btn{font-size:13px}.muja-methods{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head>
-<body class="ocean"><div class="sea"><main>
-<header><span>M</span> Mujahiid</header>
-<section><div><h1>Belajar desain bersama.</h1>
-<p>Mujahiid adalah komunitas independen untuk berbagi ide, berdiskusi tentang desain, dan saling memberi masukan atas karya.</p>
-<a href="/grup-whatsapp" rel="noreferrer">Buka grup WhatsApp ↗</a>
-<p>Tautan ini membuka undangan di chat.whatsapp.com. Anda bisa melihat detail grup sebelum bergabung.</p></div>
-<img src="/pelajar-orbit.webp" alt=""></section>
-<aside><strong>Jaga keamanan akun Anda</strong>
-<p>Mujahiid tidak mewakili Canva atau penyedia aplikasi lain. Kami tidak menyediakan aktivasi akun premium. Formulir verifikasi lama sudah ditutup.</p>
-<p>Jangan bagikan kata sandi, kode OTP, atau informasi pembayaran kepada siapa pun di grup.</p></aside>
-</main></div></body></html>
+<body class="ocean" data-muja-theme="dark">
+<main id="top">
+ <header class="sea">
+  <svg class="tides" preserveAspectRatio="none" viewBox="0 0 1440 560" aria-hidden="true">
+   <defs>
+    <linearGradient id="surf" x2="1" y2=".65"><stop stop-color="#3555ff"/><stop offset="1" stop-color="#28f7e8"/></linearGradient>
+    <linearGradient id="foam" x2=".25" y2="1"><stop stop-color="#33f4ea"/><stop offset="1" stop-color="#3454ff"/></linearGradient>
+   </defs>
+   <path fill="url(#surf)" opacity=".32" d="M710 0C960 154 988 25 1170 140S1380 88 1440 205V0Z"/>
+   <path fill="url(#surf)" d="M804 0C897 87 959-13 1160 85S1353 62 1440 169V0Z"/>
+   <path fill="url(#foam)" opacity=".52" d="M0 334C170 313 94 530 326 447S550 435 712 545H0Z"/>
+   <path fill="url(#foam)" d="M0 367C148 370 75 555 259 479S531 408 611 560H0Z"/>
+   <path fill="url(#surf)" opacity=".51" d="M952 560Q1035 364 1217 398T1440 310V560Z"/>
+   <path fill="url(#foam)" d="M1062 560C1124 401 1285 492 1327 359Q1361 279 1440 328V560Z"/>
+   <path fill="var(--paper)" d="M0 509C148 560 311 438 510 513S863 495 1004 488S1299 586 1440 492V560H0Z"/>
+  </svg>
+  <nav class="sea-nav">
+   <a class="wordmark" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7a2 2 0 0 1 3-2l6 7 6-7a2 2 0 0 1 3 2v11M7 17l5 4 5-4"/></svg>Mujahiid</a>
+   <div class="muja-top-actions"><button
+    id="mujaThemeToggle"
+    class="muja-theme-toggle"
+    type="button"
+    aria-label="Ganti tema"
+    aria-pressed="false"
+    title="Ganti tema"
+  >
+    <svg class="muja-sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="muja-moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M21 14.4A8.5 8.5 0 0 1 9.6 3a7 7 0 1 0 11.4 11.4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+  </button></div>
+  </nav>
+  <div class="sea-content">
+   <div class="student" aria-hidden="true">
+    <div class="planet"></div>
+    <div class="halo"></div>
+    <div class="trail trail-a"></div><div class="trail trail-b"></div>
+    <div class="portrait"><img src="/pelajar-orbit.webp" alt="" fetchpriority="high"></div>
+    <div class="trail trail-front"></div>
+    <div class="wheel">
+     <div class="sat" style="--a:-132deg"><div class="upright">
+      <svg viewBox="0 0 64 64" style="rotate:-16deg">
+       <defs>
+        <linearGradient id="pearl" x2=".66" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#ecf1ff"/><stop offset="1" stop-color="#a0bce3"/></linearGradient>
+        <linearGradient id="mint" x2=".7" y2="1"><stop stop-color="#5cfff5"/><stop offset="1" stop-color="#008998"/></linearGradient>
+        <linearGradient id="rose" x2=".38" y2="1"><stop stop-color="#ffdfdd"/><stop offset=".34" stop-color="#ff8890"/><stop offset="1" stop-color="#e92a56"/></linearGradient>
+       </defs>
+       <rect x="4" y="6" width="56" height="56" rx="13" fill="#87acd4"/>
+       <rect x="4" y="2" width="56" height="56" rx="13" fill="url(#pearl)" stroke="white"/>
+       <circle cx="43" cy="17" r="6" fill="#ffbd31"/>
+       <path d="M12 43L23 22Q26 18 29 23L36 35 41 30Q44 27 47 32L53 43Q55 48 50 48H15Q10 48 12 43" fill="url(#mint)"/>
+      </svg>
+     </div></div>
+     <div class="sat" style="--a:-50deg"><div class="upright">
+      <svg viewBox="0 0 64 64" style="rotate:32deg"><path d="M14 45L9 29 32 1 55 29 50 45Z" fill="url(#pearl)" stroke="white"/><path d="M32 2V27" stroke="#5771a6" stroke-width="2"/><circle cx="32" cy="28" r="5" fill="#1854b2"/><rect x="12" y="43" width="40" height="15" rx="5" fill="url(#mint)"/></svg>
+     </div></div>
+     <div class="sat" style="--a:10deg"><div class="upright">
+      <svg class="cog" viewBox="0 0 64 64"><path fill="url(#pearl)" stroke="white" stroke-linejoin="round" stroke-width="2" d="M27 3h10l2 7 5 2 7-3 6 7-3 7 2 4 6 2v9l-7 2-2 5 3 6-7 6-7-3-4 2-2 6H26l-2-7-5-2-6 3-6-7 3-6-2-5-6-2v-9l7-2 2-5-3-6 7-6 6 3 5-2z"/><circle cx="32" cy="32" r="14" fill="#116f91"/><circle cx="33" cy="34" r="11" fill="url(#mint)"/></svg>
+     </div></div>
+     <div class="sat" style="--a:70deg"><div class="upright">
+      <svg viewBox="0 0 64 64"><path d="M6 4L57 29 38 36 53 52 42 61 28 43 17 57Z" fill="url(#pearl)" stroke="#18d5cb" stroke-width="4" stroke-linejoin="round"/></svg>
+     </div></div>
+     <div class="sat" style="--a:148deg"><div class="upright">
+      <svg viewBox="0 0 64 64" style="rotate:-8deg"><path d="M32 57C25 50 3 37 3 22 3 5 23 1 32 15 42 1 61 5 61 22 61 37 40 51 32 57" fill="url(#rose)" stroke="#ffabb6"/><path d="M10 21Q12 12 19 13" fill="none" stroke="#fff9" stroke-width="4" stroke-linecap="round"/></svg>
+     </div></div>
+    </div>
+    <div class="pearls"><i></i><i></i><i></i></div>
+   </div>
+
+   <div class="intro"><h1>Ruang Desain</h1><p>Jelajahi tutorial desain, temukan inspirasi, dan berbagi karya bersama komunitas Mujahiid.</p><div class="jump"><a href="#gratis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7a5 5 0 1 0-9 3L3 19v3h4v-3h3v-3l5-5a5 5 0 0 0 6-4ZM17 6h.1"/></svg><span>Tutorial</span></a><a href="#member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 4-8 4 8 5-5-2 12H5zM6 21h12"/></svg><span>Inspirasi</span></a><a href="#spesial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg><span>Komunitas</span></a></div></div>
+  </div>
+  <i class="orb one"></i><i class="orb two"></i><i class="orb three"></i>
+ </header>
+ <section class="shore" id="akses">
+<h2 class="section-heading">Pilih akses Anda</h2><div class="muja-methods"><article class="muja-method" id="gratis"><div class="muja-method-top"><span class="muja-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5h6l3 2 3-2h6v15h-6l-3 2-3-2H3z M12 7v15"/></svg></span></div><div class="muja-method-body"><h2 class="muja-method-title">Tutorial Desain</h2><p>Pelajari dasar desain lewat materi gratis di Canva Design School.</p></div><div class="muja-actions"><a class="muja-btn" href="https://www.canva.com/designschool/" rel="noreferrer">Buka tutorial</a></div></article><article class="muja-method" id="member"><div class="muja-method-top"><span class="muja-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></span></div><div class="muja-method-body"><h2 class="muja-method-title">Inspirasi Desain</h2><p>Temukan ide untuk poster, presentasi, dan konten media sosial.</p></div><div class="muja-actions"><a class="muja-btn" href="https://www.canva.com/templates/" rel="noreferrer">Lihat template</a></div></article></div><article class="muja-community" id="spesial"><h2>Gabung Grup Kami</h2><p>Bagikan karya dan diskusikan ide desain dengan anggota komunitas.</p><a class="muja-btn" href="https://mujahiid.pages.dev/grup-whatsapp" rel="noreferrer">Gabung WhatsApp</a></article>
+<footer class="muja-footer">© 2026 Mujahiid · Komunitas independen, tidak berafiliasi dengan Canva.</footer></section></main>
+<script>
+const toggle=document.querySelector('#mujaThemeToggle')
+function theme(mode){document.body.dataset.mujaTheme=mode;toggle.setAttribute('aria-pressed',String(mode==='dark'))}
+theme(localStorage.getItem('muja_theme_mode')==='light'?'light':'dark')
+toggle.onclick=()=>{theme(document.body.dataset.mujaTheme==='dark'?'light':'dark');localStorage.setItem('muja_theme_mode',document.body.dataset.mujaTheme)}
+</script></body></html>
