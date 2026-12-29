@@ -1,0 +1,236 @@
+body.ocean{--paper:#f2f5ff;--ink:#112344;--copy:#506382;--surface:white;--line:#dbe6fd;--accent:#224ccc;background:var(--paper)!important;color:var(--ink);font-family:"Plus Jakarta Sans",Arial,sans-serif;margin:0;padding:0;overflow-x:hidden}
+body.ocean[data-muja-theme=dark]{--paper:#101934;--ink:#f2f7ff;--copy:#c1d1ec;--surface:#19284b;--line:#334c7c;--accent:#85dcff}
+body.ocean:before,body.ocean:after{display:none}
+.sea{position:relative;isolation:isolate;background:radial-gradient(ellipse at 98% -15%,#28e3ec 0%,#2086bd 33%,transparent 68%),linear-gradient(125deg,#293db5,#1558ac 65%,#223fa8);color:white;padding-bottom:75px}
+.tides{position:absolute;inset:0;width:100%;height:calc(100% + 1px);z-index:-1;pointer-events:none}
+.sea-nav,.sea-content,.shore{width:min(1120px,88%);margin:auto}
+.sea-nav{display:flex;align-items:center;gap:32px;padding-top:26px;position:relative;z-index:10}
+.sea a{text-decoration:none;color:white!important}
+.wordmark{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:-.9px;margin-right:auto}
+.wordmark svg{background:white;color:#2446bc;border-radius:50%;width:38px;height:38px;padding:6px;stroke-width:2.8}
+.ocean .sea .muja-top-actions{display:flex;gap:9px;margin:0}
+body.ocean .sea :is(.muja-theme-toggle,.muja-lang-toggle){color:white!important;border:1px solid #ffffff85!important;box-shadow:none!important;border-radius:30px!important;background:#08449730!important;height:40px;min-height:0}
+body.ocean .sea .muja-lang-toggle *{color:white!important}
+.sea-content{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:6px 0 12px}
+.student{width:min(100%,445px);aspect-ratio:1;object-fit:contain;justify-self:center;filter:drop-shadow(0 16px 20px #091e763d)}
+.intro{padding:10px 0}
+.ocean .intro h1{font-family:inherit;color:white;font-size:clamp(36px,4.45vw,66px);font-weight:800;letter-spacing:-.05em;line-height:1.1;margin:0;text-shadow:0 3px 14px #0b39952b}
+.ocean .intro p{color:#f0faff!important;font-size:clamp(14px,1.3vw,17px);margin:18px 0 26px;line-height:1.65;max-width:460px}
+.jump{display:flex;gap:clamp(20px,3vw,47px)}
+.jump a{display:grid;justify-items:center;gap:10px;font-size:14px;font-weight:600}
+.jump svg{width:52px;height:52px;border:1px solid #a8f7ff80;padding:13px;border-radius:50%;background:#337eda66;box-shadow:inset 0 1px 8px #a1f9ff33,0 6px 14px #0b34842b;transition:.2s}
+.jump a:hover svg{transform:translateY(-4px);background:#ffffff30}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 33% 15%,#75fff5,#28c9f8 30%,#3571ef 71%,#3541bb);box-shadow:inset -3px -4px 8px #1c34bb45,0 12px 20px #294fb52b;pointer-events:none}
+.one{width:65px;height:65px;bottom:1%;left:39%}
+.two{width:44px;height:44px;bottom:10%;left:66%}
+.three{width:20px;height:20px;bottom:6%;left:71%}
+.shore{position:relative;padding:30px 0 85px}
+.shore [id]{scroll-margin-top:18px}
+.ocean .section-heading{font:800 clamp(24px,2.3vw,33px)/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:-1px;margin:0 0 24px;color:var(--ink)}
+.ocean .muja-methods,.ocean .muja-main-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0;align-items:stretch}
+.ocean .muja-main-grid{grid-template-columns: .78fr 1.42fr;align-items:start}
+body.ocean .shore :is(.muja-method,.muja-vip,.muja-community,.muja-card){position:relative;background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 14px 34px #284a9810!important;border-radius:24px;padding:28px;min-width:0;overflow:hidden}
+.ocean .shore :is(.muja-method,.muja-vip,.muja-community,.muja-card):before,.ocean .muja-method:after,.ocean .muja-step,.ocean .muja-list,.ocean .muja-section-title{display:none!important}
+.ocean .shore .muja-method{display:grid;grid-template-columns:76px 1fr;gap:20px;align-content:start}
+.ocean .muja-method-top{display:block}
+.ocean .muja-method-top .muja-tag{display:none}
+.ocean .muja-method-top .muja-icon{width:76px;height:82px;display:grid;place-items:center;color:white;background:linear-gradient(150deg,#21ebea,#147ee6 58%,#3744cf);border:0;border-radius:19px;box-shadow:0 10px 18px #1a5cdb32}
+.ocean #member .muja-icon{background:linear-gradient(150deg,#56e4ff,#4965fb 63%,#653cce)}
+.ocean .muja-method-top .muja-icon svg{width:37px;height:37px}
+.ocean .muja-method-body{padding:0;margin:0}
+body.ocean .shore :is(h2,.muja-method-title,.muja-social-name,.muja-form-title){color:var(--ink)!important;-webkit-text-fill-color:currentColor;font-family:inherit;letter-spacing:-.035em}
+body.ocean .shore .muja-method-title{font-size:clamp(19px,1.75vw,26px);margin:0 0 7px;line-height:1.25}
+body.ocean .shore :is(p,.muja-method-desc,.muja-progress-list,.muja-footer,.admin-link a){color:var(--copy)!important;line-height:1.65;font-size:15px;margin:0;min-height:0}
+.ocean .muja-method .muja-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+body.ocean .shore :is(.muja-btn,.verify-btn,.submit-email,.submit-password),body.ocean #mujaAiFab{background:linear-gradient(115deg,#2444c6,#1679df 65%,#098ebc)!important;color:white!important;border:none!important;box-shadow:0 6px 14px #126ad622!important;border-radius:28px;font-family:inherit;font-size:14px;font-weight:700;min-height:46px}
+body.ocean .shore :is(.muja-btn-ghost,.muja-social){background:transparent!important;border:1px solid #72adee!important;color:var(--accent)!important;box-shadow:none!important}
+body.ocean .shore :is(.muja-vip,.muja-community){margin-top:24px}
+.ocean .muja-vip-grid{display:grid;grid-template-columns:1fr minmax(240px,32%);align-items:center;gap:24px}
+.ocean .muja-vip h2,.ocean .muja-community h2{font-size:23px;margin:0 0 7px}
+.ocean .muja-social-grid{margin-top:18px}
+.ocean .muja-footer{padding-top:28px;text-align:center}
+.ocean .muja-card-inner{padding:0}
+.ocean .check-guide{padding-top:22px;border-top:1px solid var(--line);margin-top:20px}
+.ocean .shore .check-guide p{margin-top:8px}
+.ocean .muja-main-grid .muja-tag,.ocean .muja-main-grid .muja-icon-box{color:var(--accent);border-color:var(--line)}
+.ocean .muja-main-grid .quota-info{background:linear-gradient(120deg,#2042bd,#138bbe)!important;border:0}
+body.ocean .muja-main-grid .quota-info *{color:white!important}
+.ocean .shore .muja-video{margin-top:18px}
+.ocean .muja-main-grid .muja-step-info{color:var(--accent)}
+@media(max-width:880px){
+.sea-nav,.sea-content,.shore{width:92%}
+.sea-nav{gap:18px}
+.ocean .shore :is(.muja-method,.muja-card,.muja-vip,.muja-community){padding:18px}
+.ocean .shore .muja-method{grid-template-columns:55px 1fr;gap:14px}
+.ocean .muja-method-top .muja-icon{width:55px;height:60px;border-radius:13px}
+.ocean .muja-method .muja-actions{grid-template-columns:1fr}
+.ocean .muja-methods,.ocean .muja-main-grid{gap:14px}
+}
+@media(max-width:680px){
+.sea{padding-bottom:69px}
+.sea-nav{padding-top:15px;flex-wrap:wrap;gap:12px}
+.wordmark{font-size:19px;gap:7px}.wordmark svg{width:32px;height:32px}
+.sea-content{grid-template-columns:1fr;gap:0;text-align:center;padding:0}
+.student{width:min(63vw,245px)}
+.intro{padding:0}
+.ocean .intro h1{font-size:clamp(30px,8.2vw,40px)}
+.ocean .intro p{margin:10px auto 16px;max-width:350px;font-size:14px}
+.jump{justify-content:center;gap:30px}
+.jump a{font-size:12px;gap:6px}
+.jump svg{width:40px;height:40px;padding:9px}
+.one{height:32px;width:32px;left:32%;bottom:3%}
+.two{height:23px;width:23px;left:72%;bottom:8%}.three{left:80%;width:12px;height:12px}
+.shore{padding-top:16px}
+.ocean .section-heading{margin-bottom:14px}
+.ocean .muja-main-grid,.ocean .muja-vip-grid{grid-template-columns:minmax(0,1fr)}
+.ocean .muja-methods{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.ocean .shore .muja-method{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:start;padding:clamp(10px,3vw,18px);gap:12px;border-radius:18px}
+.ocean .muja-method-top .muja-icon{width:44px;height:44px}
+.ocean .muja-method-top .muja-icon svg{width:26px;height:26px}
+body.ocean .shore .muja-method-title{font-size:clamp(16px,4.3vw,20px);min-height:2.5em;text-wrap:balance}
+body.ocean .shore .muja-method-desc{font-size:13px;line-height:1.5}
+.ocean .muja-method .muja-actions{grid-template-columns:minmax(0,1fr);gap:8px}
+body.ocean .muja-method .muja-actions .muja-btn{width:100%;gap:5px;white-space:normal;text-align:center}
+@media(max-width:365px){.ocean .muja-method .muja-btn svg{display:none}}
+body.ocean .shore .muja-btn{padding:10px 6px;font-size:12px}
+body.ocean .shore :is(p,.muja-method-desc){font-size:14px}
+body.ocean .shore :is(.muja-vip,.muja-community){margin-top:14px}
+.ocean .check-guide{display:none}
+.ocean aside .muja-card-head{display:none}
+.ocean .muja-main-grid .quota-info{margin:0}
+}
+body.ocean .sea :is(h1,a,.jump span,.jump svg,.jump svg *,.muja-theme-toggle *),body.ocean .shore .muja-icon *,body.ocean .shore .muja-btn:not(.muja-btn-ghost) *,body.ocean #mujaAiFab *,body.ocean .shore .verify-btn *,body.ocean .shore .quota-info *{color:#fff!important}
+body.ocean .sea .wordmark svg,body.ocean .sea .wordmark svg *{color:#2346b7!important}
+body.ocean .shore .muja-btn-ghost *{color:var(--accent)!important}
+body.ocean .shore :is(.muja-methods,.muja-main-grid){padding:0}
+.ocean .shore .muja-method{min-height:auto}
+.ocean .shore .muja-main-grid .quota-info{justify-content:space-between;gap:12px}
+.ocean .shore .muja-main-grid .quota-text{white-space:nowrap}
+.ocean .shore .muja-main-grid .quota-number{margin-left:auto}
+#loading-access{display:flex;gap:12px;align-items:center;color:var(--copy)!important;padding:14px}
+#loading-access[hidden]{display:none}
+#loading-access:before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid #abdffe;border-top-color:#215ad1;animation:spinOcean 1s linear infinite}
+@keyframes spinOcean{to{transform:rotate(360deg)}}
+@media(max-width:680px){
+.sea{padding-bottom:100px}.orb.two{bottom:7%}
+body.ocean #mujaAiFab{min-height:42px;font-size:12px}
+.ocean .shore .muja-method{align-items:center}
+}
+@media(max-width:680px){
+.ocean .intro p{max-width:85%}
+.ocean .tides path:nth-of-type(3),.ocean .tides path:nth-of-type(4),.ocean .tides path:nth-of-type(5),.ocean .tides path:nth-of-type(6){transform:translateY(58px)}
+body.ocean #mujaAiFab{min-width:46px;width:46px;height:46px;padding:0;justify-content:center}
+body.ocean #mujaAiFab span{display:none}
+}
+.ocean #normalQuotaInfo :is(.quota-text,.quota-number){margin:0;white-space:nowrap;font-size:13px}
+.ocean .shore #verificationTitle{font-size:clamp(18px,1.7vw,24px);margin:12px 0}
+.ocean .shore #verificationDescription{margin-bottom:16px}
+.verify-sea .sea-content{grid-template-columns:1fr;text-align:center;padding:25px 0 15px}
+.verify-sea .intro p{margin-inline:auto;max-width:min(610px,94%)}
+.verify-sea .jump{justify-content:center}
+.verify-sea .orb.one{width:32px;height:32px;left:30%}
+.verify-sea .orb.two{width:24px;height:24px;left:78%}
+.verify-sea .orb.three{display:none}
+@media(max-width:680px){
+ .verify-sea .sea-content{padding:25px 0 0}
+ .verify-sea{padding-bottom:80px}
+ .verify-sea .intro p{max-width:86%}
+}
+
+/* Gerakan dekoratif tidak menggeser area klik. */
+@keyframes seaSwell {to{scale:1.055 .94}}
+@keyframes seaGlint {0%,100%{opacity:.28;scale:.72}50%{opacity:.9;scale:1.12}}
+@keyframes seaEnter {from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes seaLift {50%{translate:0 -4px}}
+@keyframes seaShine {from{translate:-160% 0}to{translate:160% 0}}
+@media (prefers-reduced-motion:no-preference){
+  .ocean .orb,.ocean .student{
+    --sway:clamp(5px,1vw,14px);
+    --rise:clamp(14px,2.5vw,32px);
+
+  }
+
+  .ocean .orb.three{--rise:17px;}
+  .ocean .student{--sway:4px;--rise:12px}
+  .ocean .orb::after{
+    content:"";position:absolute;inset:12% 55% 68% 19%;border-radius:50%;
+    background:radial-gradient(ellipse,#fff9,transparent 72%);
+    animation:seaGlint 3.2s ease-in-out infinite;
+  }
+  .ocean .sea:not(.verify-sea)::before,.ocean .sea:not(.verify-sea)::after{
+    content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:50%;
+    width:clamp(12px,2vw,28px);aspect-ratio:1;top:25%;left:46%;
+    background:radial-gradient(circle at 28% 20%,#dcffff,#53eef5 20%,#009be5 58%,#344aca);
+    box-shadow:0 0 15px #59fff96b;--rise:36px;--sway:9px;
+
+  }
+  .ocean .sea:not(.verify-sea)::after{top:71%;left:93%;width:16px}
+  .ocean .tides path{transform-origin:50% 100%;animation:seaSwell 7s ease-in-out infinite alternate}
+  .ocean .tides path:nth-child(even){animation-delay:-5s;animation-duration:9s}
+  .ocean .tides path:nth-of-type(-n+2){transform-origin:100% 0}
+  .ocean .tides path:last-child{animation-duration:5.6s}
+  .ocean .intro h1,.ocean .intro p,.ocean .jump a{animation:seaEnter .55s ease-out backwards}
+  .ocean .intro p{animation-delay:.09s}
+  .ocean .jump a{animation-delay:.16s}
+  .ocean .jump a:nth-child(2){animation-delay:.24s}
+  .ocean .jump a:nth-child(3){animation-delay:.32s}
+  .ocean .jump svg{animation:seaLift 3.6s ease-in-out infinite}
+  .ocean .jump a:nth-child(2) svg{animation-delay:-1.2s}
+  .ocean .jump a:nth-child(3) svg{animation-delay:-2.4s}
+  .ocean .muja-method{animation-fill-mode:backwards;transition:transform .28s ease}
+  .ocean .muja-icon,.ocean .muja-btn,.ocean .verify-btn{transition:scale .22s,rotate .3s,transform .22s}
+  .ocean .muja-method:is(:hover,:focus-within) .muja-icon{rotate:-7deg;scale:1.07}
+  .ocean .shore :is(.muja-btn,.verify-btn):active{scale:.95}
+  .ocean .shore :is(.muja-btn-blue,.muja-btn-gold,.verify-btn){position:relative;overflow:hidden}
+  .ocean .shore :is(.muja-btn-blue,.muja-btn-gold,.verify-btn):is(:hover,:focus-visible)::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(110deg,transparent 32%,#ffffff52 50%,transparent 68%);
+    animation:seaShine .7s ease-out both;
+  }
+  @media(max-width:680px){
+    .ocean .sea:not(.verify-sea)::before{left:9%;top:29%}
+    .ocean .sea:not(.verify-sea)::after{left:89%;top:40%}
+    .ocean .student{--rise:7px;--sway:2px}
+    .ocean .orb{--rise:11px;--sway:4px}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .ocean .sea *,.ocean .shore *{animation:none!important;transition:none!important}
+  .ocean .muja-method:hover,.ocean .jump a:hover svg{transform:none}
+}
+/* Orbit layers keep the portrait upright while the frame rotates. */
+.ocean .student{position:relative;isolation:isolate;pointer-events:none;filter:none;overflow:clip;overflow-clip-margin:12px}
+.student .planet,.student .halo,.student .portrait,.student .trail,.student .wheel,.student .pearls,.student .sat{position:absolute}
+.planet{inset:10%;border-radius:65% 35% 50% 50%/45% 63% 37% 55%;background:linear-gradient(135deg,#2451fe 4%,#21f5e0 34%,#056de7 75%,#46fff4);box-shadow:inset 0 0 28px #8ffff9,0 12px 30px #0b298b61}
+.halo{inset:16%;border-radius:50%;background:radial-gradient(circle,#3a83f4 28%,#109edd 51%,#19d8d6 69%,#eaffff 71%);border:2px solid #bffffa;box-shadow:0 0 12px #26ffff,inset 0 0 22px #b5fff9}
+.portrait{inset:14% 14% 16%;overflow:hidden;border-radius:48% 48% 50% 50%/45% 45% 42% 42%}
+.portrait img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 8px #02358261)}
+.trail{width:96%;height:36%;left:2%;top:34%;border-radius:50%;border:2px solid #defeff;box-shadow:0 0 7px #fff,inset 0 0 6px #83ffff;transform:rotate(-18deg)}
+.trail-b{transform:rotate(14deg);opacity:.66}
+.trail-front{clip-path:inset(70% 0 0);transform:rotate(-18deg)}
+.student .wheel,.student .pearls,.student .sat{inset:0}
+.sat{transform:rotate(var(--a))}
+.upright{position:absolute;width:14.5%;top:42.75%;left:84%;aspect-ratio:1;transform:rotate(calc(-1 * var(--a)))}
+.upright svg{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 3px #0a499a60)}
+.pearls i{position:absolute;border-radius:50%;width:7%;aspect-ratio:1;left:19%;top:16%;background:radial-gradient(circle at 32% 20%,#fff,#3af9e5 23%,#00a8bb 76%,#1365ac);box-shadow:0 0 10px #5cfff88c}
+.pearls i:nth-child(2){left:96%;top:47%;width:3%}
+.pearls i:last-child{left:37%;top:93%;width:5%}
+@keyframes seaSpin{to{transform:rotate(360deg)}}
+@keyframes seaReverse{to{transform:rotate(calc(-360deg - var(--a)))}}
+@keyframes seaX{from{translate:calc(-1 * var(--sway)) 0}to{translate:var(--sway) 0}}
+@keyframes seaY{from{transform:translateY(0)}to{transform:translateY(calc(-1 * var(--rise)))}}
+@media(prefers-reduced-motion:no-preference){
+ .student .wheel{animation:seaSpin 27s linear infinite}
+ .student .upright{animation:seaReverse 27s linear infinite}
+ .student .cog{animation:seaSpin 7s linear infinite}
+ .student .planet{animation:seaSpin 39s linear reverse infinite}
+ .student .pearls{animation:seaSpin 17s linear reverse infinite}
+ .ocean .orb,.ocean .student,.ocean .sea:not(.verify-sea)::before,.ocean .sea:not(.verify-sea)::after{
+   animation:seaX var(--period,3.2s) cubic-bezier(.37,0,.63,1) var(--phase,0s) infinite alternate,seaY var(--period,3.2s) cubic-bezier(.37,0,.63,1) calc(var(--phase,0s) - var(--period,3.2s) / 2) infinite alternate
+ }
+ .ocean .student{--period:3.8s;--rise:8px}
+ .ocean .orb.two{--period:2.7s;--phase:-1.9s}
+ .ocean .orb.three{--period:2s;--phase:-.6s}
+ .ocean .sea::before{--period:4s;--phase:-2s}
+ .ocean .sea::after{--period:3s;--phase:-1s}
+}
